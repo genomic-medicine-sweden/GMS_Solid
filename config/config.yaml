@@ -569,6 +569,23 @@ tmb_cnv_aware_umi:
   nr_avg_germline_incl_synonymous_and_indels: 0.0
   tmb_correction_incl_synonymous_and_indels: 1.09
 
+topo_check:
+  expected_classes: "config/topo/analyskod_classes.tsv"
+  flag_probability: 0.73
+  metadata_column: "analyskod"
+
+topo_input:
+  container: "docker://hydragenetics/topo:2.0.0"
+  genome: "hg19"
+  germline_filter: true
+  max_pop_af: 0.0001
+  min_vaf: 0.05
+  msk_isoforms: "config/topo/isoform_overrides_at_mskcc"
+
+topo_predict:
+  container: "docker://hydragenetics/topo:2.0.0"
+  shap_permutations: 4
+
 vardict:
   container: "docker://hydragenetics/vardict:1.8.3"
   allele_frequency_threshold: "0.01"

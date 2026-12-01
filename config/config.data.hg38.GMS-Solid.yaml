@@ -269,6 +269,9 @@ uv_hotspots:
   # Experimental: C>T at UV hotspot positions (YYTTCCG ETS promoter sites); results are only collected for now
   positions: "{{PROJECT_DESIGN_DATA}}/GMS560/design/GMS_Solid_UV_hotspot_positions_20261110_hg38.tsv"
 
+topo_input:
+  genome: "hg38"
+
 vep:
   container: "docker://hydragenetics/vep:113.0"
   vep_cache:  "{{PROJECT_REF_DATA}}/ref_data/vep/113"

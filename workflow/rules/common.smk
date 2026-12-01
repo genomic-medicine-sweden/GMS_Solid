@@ -358,6 +358,12 @@ def resolve_dynamic_analyskod_path(wildcards, file_def):
     return full_path
 
 
+def get_topo_expected_from(wildcards):
+    column = config.get("topo_check", {}).get("metadata_column", "analyskod")
+    value = get_sample(samples, wildcards).get(column, "")
+    return "" if pd.isna(value) else str(value)
+
+
 def get_all_report_inputs(wildcards):
     """
     Iterates through the general_report file list and resolves paths.
