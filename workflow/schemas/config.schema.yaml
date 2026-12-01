@@ -856,6 +856,10 @@ properties:
       container:
         type: string
         description: name or path to docker/singularity container (the TOPO container, which includes vcf2maf-py)
+      cnv_caller:
+        type: string
+        enum: ["gatk", "cnvkit", "jumble"]
+        description: CNV caller (CALLER in the svdb query VCF) whose segments are used as TOPO copy number input (default gatk)
       genome:
         type: string
         enum: ["hg19", "hg38"]

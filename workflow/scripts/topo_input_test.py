@@ -8,7 +8,7 @@ import pandas as pd
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from topo_input import (gatk_segments, germline_keep, in_hotspot, infer_sex, isoform_overrides,  # noqa: E402
+from topo_input import (cnv_segments, germline_keep, in_hotspot, infer_sex, isoform_overrides,  # noqa: E402
                         load_hotspots, splice_hgvsp_short, variant_info)
 
 CSQ_HEADER = '##INFO=<ID=CSQ,Number=.,Type=String,Description="Consequence. Format: Allele|SYMBOL|Feature|MAX_AF|AF">\n'
@@ -68,14 +68,16 @@ class TestTopoInput(unittest.TestCase):
         self.assertEqual(infer_sex(vcf, "hg19")[0], "Female")
         self.assertEqual(infer_sex(vcf, "hg38")[0], "Male")
 
-    def test_gatk_segments(self):
+    def test_cnv_segments(self):
         vcf = write(self.path("svdb.vcf"), "##fileformat=VCFv4.2\n" + VCF_HEADER
                     + "chr1\t100\t.\tN\t<DEL>\t.\tPASS\tEND=5000;CALLER=gatk;LOG_ODDS_RATIO=-0.4;PROBES=12\tGT\t0/1\n"
                     + "chr1\t100\t.\tN\t<DEL>\t.\tPASS\tEND=5000;CALLER=cnvkit;LOG_ODDS_RATIO=-0.6;PROBES=10\tGT\t0/1\n"
                     + "chrX\t200\t.\tN\t<COPY_NORMAL>\t.\tPASS\tEND=900;CALLER=gatk;LOG_ODDS_RATIO=0.01;PROBES=3\tGT\t0/0\n")
-        seg = gatk_segments(vcf, "S1_T")
+        seg = cnv_segments(vcf, "S1_T", "gatk")
         self.assertEqual(list(seg.columns), ["ID", "chrom", "loc.start", "loc.end", "num.mark", "seg.mean"])
         self.assertEqual(seg.values.tolist(), [["S1_T", "1", 100, 5000, 12, -0.4], ["S1_T", "X", 200, 900, 3, 0.01]])
+        self.assertEqual(cnv_segments(vcf, "S1_T", "cnvkit").values.tolist(), [["S1_T", "1", 100, 5000, 10, -0.6]])
+        self.assertTrue(cnv_segments(vcf, "S1_T", "jumble").empty)
 
     def test_hotspots(self):
         translation = write(self.path("tr.tsv"), "#Chr name\tNC ID\n"

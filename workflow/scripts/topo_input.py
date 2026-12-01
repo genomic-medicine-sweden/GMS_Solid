@@ -8,8 +8,8 @@ uses GENIE v20 gene symbols, so the current HGNC symbols VEP reports are renamed
 The FILTER column is dropped because TOPO keeps only PASS rows, and the pipeline has already chosen
 which variants to report.
 
-Copy number: the GATK segments (CALLER=gatk) in the svdb query VCF, with the raw log2 ratio
-(LOG_ODDS_RATIO) as seg.mean.
+Copy number: the segments of one caller (cnv_caller: gatk, cnvkit or jumble) in the svdb query
+VCF, with the raw log2 ratio (LOG_ODDS_RATIO) as seg.mean.
 
 Sex: SNPs on chrX outside the PARs in the germline VCF, counted with VAF 0.05-0.95 (wide) and
 0.2-0.8 (narrow). A count >= 30 is Female and <= 20 Male, using the wide count first and the
@@ -184,7 +184,8 @@ def make_maf(vcf, sample, genome, msk_isoforms, hotspots, germline_filter, min_v
     return maf
 
 
-def gatk_segments(svdb_vcf, sample):
+def cnv_segments(svdb_vcf, sample, caller):
+    """Segments called by one caller (CALLER in the svdb query VCF) in SEG format."""
     rows = []
     with open_text(svdb_vcf) as fh:
         for line in fh:
@@ -192,7 +193,7 @@ def gatk_segments(svdb_vcf, sample):
                 continue
             cols = line.rstrip("\n").split("\t")
             info = parse_info(cols[7])
-            if info.get("CALLER") != "gatk":
+            if info.get("CALLER") != caller:
                 continue
             rows.append([sample, strip_chr(cols[0]), int(cols[1]), int(info["END"]), int(info["PROBES"]),
                          float(info["LOG_ODDS_RATIO"])])
@@ -231,7 +232,7 @@ def main(snakemake):
     maf = make_maf(i.vcf, p.sample, p.genome, i.msk_isoforms, hotspots,
                    p.germline_filter, p.min_vaf, p.max_pop_af)
     maf.to_csv(o.maf, sep="\t", index=False)
-    gatk_segments(i.svdb_vcf, p.sample).to_csv(o.seg, sep="\t", index=False)
+    cnv_segments(i.svdb_vcf, p.sample, p.cnv_caller).to_csv(o.seg, sep="\t", index=False)
     sex, narrow, wide = infer_sex(i.germline_vcf, p.genome)
     pd.DataFrame([{"sample": p.sample, "sex": sex, "chrX_het_snps": narrow, "chrX_het_snps_wide": wide}]).to_csv(
         o.sex, sep="\t", index=False)

@@ -18,6 +18,7 @@ rule topo_input:
         sex=temp("biomarker/topo/{sample}_{type}.topo_input.sex.tsv"),
     params:
         sample="{sample}_{type}",
+        cnv_caller=config.get("topo_input", {}).get("cnv_caller", "gatk"),
         genome=config.get("topo_input", {}).get("genome", "hg19"),
         germline_filter=config.get("topo_input", {}).get("germline_filter", True),
         min_vaf=config.get("topo_input", {}).get("min_vaf", 0.05),

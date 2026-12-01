@@ -474,7 +474,7 @@ properties:
             description: hard-filtered exon VCF annotated by VEP without --pick (all transcripts)
           svdb_vcf:
             type: string
-            description: svdb query CNV VCF; the GATK segments (CALLER=gatk) are used
+            description: svdb query CNV VCF; the segments of the caller set by cnv_caller are used
           germline_vcf:
             type: string
             description: germline VCF used for sex inference from heterozygous chrX SNPs outside the PARs

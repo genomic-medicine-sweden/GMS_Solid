@@ -576,6 +576,7 @@ topo_check:
 
 topo_input:
   container: "docker://hydragenetics/topo:2.0.0"
+  cnv_caller: "gatk"
   genome: "hg19"
   germline_filter: true
   max_pop_af: 0.0001
