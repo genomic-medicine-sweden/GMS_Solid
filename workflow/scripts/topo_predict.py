@@ -5,7 +5,9 @@ Runs in the TOPO container. TOPO writes prediction.json, report.pdf and report.h
 hg38 input is lifted over to hg19 by TOPO; the chain file is read from TOPO_LIFTOVER_CHAIN (set in
 the container) instead of being downloaded. The prediction table has one row: SAMPLE_ID, Pred1-3
 and Conf1-3 (calibrated probabilities), TOPO status, confidence tier, model mode, no-call reason,
-input counts and sex. A sample TOPO cannot call (TECHNICAL_NO_CALL) has empty predictions.
+input counts and sex. The SV table is given to TOPO only when DNA fusion calling was run for the
+sample (use_sv); otherwise TOPO treats SVs as not measured and usable_svs is empty. A sample TOPO
+cannot call (TECHNICAL_NO_CALL) has empty predictions.
 TOPO's progress messages (INFO), such as when SHAP starts and how long it took, and Python warnings
 are written to the rule's log file; the font subsetting messages of the PDF report are left out.
 """
@@ -18,7 +20,7 @@ from pathlib import Path
 import pandas as pd
 
 COLUMNS = ["SAMPLE_ID", "Pred1", "Conf1", "Pred2", "Conf2", "Pred3", "Conf3", "tier", "status", "mode",
-           "no_call_reason", "usable_mutations", "cna_observed_bin_fraction", "sex"]
+           "no_call_reason", "usable_mutations", "usable_svs", "cna_observed_bin_fraction", "sex"]
 
 
 def use_local_liftover_chain():
@@ -35,6 +37,7 @@ def prediction_row(sample, out, payload, sex):
     row = {"SAMPLE_ID": sample, "status": out.status, "mode": payload["active_model_mode"],
            "no_call_reason": payload["no_call_reason"] or "",
            "usable_mutations": inputs["usable_mutations_274g"],
+           "usable_svs": inputs["usable_sv_274g"] if inputs.get("sv_supplied") else "",
            "cna_observed_bin_fraction": round(inputs["cna_observed_bin_fraction"], 3), "sex": sex}
     if out.prediction is not None:
         for c in out.prediction.top3:
@@ -68,6 +71,7 @@ def main(snakemake):
     sex = pd.read_csv(snakemake.input.sex, sep="\t", dtype=str).sex.iloc[0]
     cfg = PipelineConfig(
         maf_path=Path(snakemake.input.maf), seg_path=Path(snakemake.input.seg), sample_id=p.sample,
+        sv_path=Path(snakemake.input.sv) if p.use_sv else None,
         genome=p.genome, sex=None if sex == "Unknown" else sex, output_dir=Path(p.output_dir), device="cpu",
         compute_shap=p.shap_permutations > 0, shap_permutations=p.shap_permutations, generate_html=True,
     )

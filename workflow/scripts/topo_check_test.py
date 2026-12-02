@@ -80,7 +80,7 @@ class TestTopoCheck(unittest.TestCase):
         self.assertEqual(df.iloc[0]["expected"], "LUNG")
         self.assertEqual(df.iloc[0]["status"], "FLAG")
         self.assertEqual(df.iloc[0]["Pred1"], "COLORECTAL")
-        self.assertEqual(df.columns[-3:].tolist(), ["sex", "usable_mutations", "cna_observed_bin_fraction"])
+        self.assertEqual(df.columns[-4:].tolist(), ["sex", "usable_mutations", "usable_svs", "cna_observed_bin_fraction"])
         self.assertEqual(df.iloc[0][["sex", "usable_mutations", "cna_observed_bin_fraction"]].tolist(),
                          ["Female", "7", "0.98"])
 

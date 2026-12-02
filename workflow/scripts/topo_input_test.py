@@ -8,8 +8,8 @@ import pandas as pd
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from topo_input import (cnv_segments, germline_keep, in_hotspot, infer_sex, isoform_overrides,  # noqa: E402
-                        load_hotspots, splice_hgvsp_short, variant_info)
+from topo_input import (cnv_segments, fusion_gene, germline_keep, in_hotspot, infer_sex,  # noqa: E402
+                        isoform_overrides, load_hotspots, splice_hgvsp_short, sv_table, variant_info)
 
 CSQ_HEADER = '##INFO=<ID=CSQ,Number=.,Type=String,Description="Consequence. Format: Allele|SYMBOL|Feature|MAX_AF|AF">\n'
 VCF_HEADER = "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1_T\n"
@@ -67,6 +67,32 @@ class TestTopoInput(unittest.TestCase):
         vcf = write(self.path("g.vcf"), germline_vcf([0.5] * 40, start=2750000))
         self.assertEqual(infer_sex(vcf, "hg19")[0], "Female")
         self.assertEqual(infer_sex(vcf, "hg38")[0], "Male")
+
+    def test_fusion_gene(self):
+        self.assertEqual(fusion_gene("TMPRSS2"), "TMPRSS2")
+        self.assertEqual(fusion_gene("Compl_ERG"), "ERG")
+        self.assertEqual(fusion_gene("Flanking_ANKRD30BL"), "")
+        self.assertEqual(fusion_gene("Flanking_TTTY23&TTTY23B"), "")
+        self.assertEqual(fusion_gene("ETV6&NTRK3"), "ETV6")
+        self.assertEqual(fusion_gene("MRE11"), "MRE11A")
+        self.assertEqual(fusion_gene("."), "")
+
+    def test_sv_table(self):
+        juli = write(self.path("s.juli.txt"), "ChrA\tGeneA\tGeneB\tEvent\n"
+                     "chr21\tTMPRSS2\tCompl_ERG\tDeletion\n"
+                     "chr1\tCDC27\tFlanking_ANKRD30BL\tInterchromosomal_translocation\n"
+                     "chr2\tFlanking_A\tFlanking_B\tInterchromosomal_translocation\n")
+        fuseq = write(self.path("s.fuseq_wes.report.csv"), "fusion\tbreak_point1\n"
+                      "ERG--TMPRSS2\tx\nETV6--NTRK3\ty\n")
+        sv = sv_table([juli, fuseq], "S1_T")
+        self.assertEqual(list(sv.columns), ["Sample_Id", "Site1_Hugo_Symbol", "Site2_Hugo_Symbol", "SV_Status", "Class",
+                                            "Caller"])
+        self.assertEqual(sv[["Site1_Hugo_Symbol", "Site2_Hugo_Symbol", "Caller"]].values.tolist(),
+                         [["TMPRSS2", "ERG", "JuLI"], ["CDC27", "", "JuLI"], ["ETV6", "NTRK3", "FuSeq_WES"]])
+        self.assertTrue((sv.SV_Status == "SOMATIC").all())
+        empty = write(self.path("e.juli.txt"), "ChrA\tGeneA\tGeneB\tEvent\n")
+        self.assertTrue(sv_table([empty], "S1_T").empty)
+        self.assertTrue(sv_table([], "S1_T").empty)
 
     def test_cnv_segments(self):
         vcf = write(self.path("svdb.vcf"), "##fileformat=VCFv4.2\n" + VCF_HEADER

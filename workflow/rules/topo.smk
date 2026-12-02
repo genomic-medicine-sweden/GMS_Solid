@@ -12,10 +12,12 @@ rule topo_input:
         hotspots=config.get("hotspot_report", {}).get("hotspot_mutations", {}).get("all", ""),
         chr_translation=config.get("hotspot_report", {}).get("chr_translation_file", ""),
         msk_isoforms=config.get("topo_input", {}).get("msk_isoforms", ""),
+        fusions=get_topo_fusion_input,
     output:
         maf=temp("biomarker/topo/{sample}_{type}.topo_input.maf"),
         seg=temp("biomarker/topo/{sample}_{type}.topo_input.seg"),
         sex=temp("biomarker/topo/{sample}_{type}.topo_input.sex.tsv"),
+        sv=temp("biomarker/topo/{sample}_{type}.topo_input.sv.tsv"),
     params:
         sample="{sample}_{type}",
         cnv_caller=config.get("topo_input", {}).get("cnv_caller", "gatk"),
@@ -40,7 +42,7 @@ rule topo_input:
     container:
         config.get("topo_input", {}).get("container", config["default_container"])
     message:
-        "{rule}: Make TOPO mutation, segment and sex input for {wildcards.sample}_{wildcards.type}"
+        "{rule}: Make TOPO mutation, segment, SV and sex input for {wildcards.sample}_{wildcards.type}"
     script:
         "../scripts/topo_input.py"
 
@@ -50,6 +52,7 @@ rule topo_predict:
         maf="biomarker/topo/{sample}_{type}.topo_input.maf",
         seg="biomarker/topo/{sample}_{type}.topo_input.seg",
         sex="biomarker/topo/{sample}_{type}.topo_input.sex.tsv",
+        sv="biomarker/topo/{sample}_{type}.topo_input.sv.tsv",
     output:
         tsv=temp("biomarker/topo/{sample}_{type}.topo_prediction.tsv"),
         json=temp("biomarker/topo/{sample}_{type}/prediction.json"),
@@ -60,6 +63,7 @@ rule topo_predict:
         output_dir=lambda wildcards, output: os.path.dirname(os.path.dirname(output.json)),
         genome=config.get("topo_input", {}).get("genome", "hg19"),
         shap_permutations=config.get("topo_predict", {}).get("shap_permutations", 4),
+        use_sv=lambda wildcards: len(get_topo_fusion_input(wildcards)) > 0,
     log:
         "biomarker/topo/{sample}_{type}.topo_predict.log",
     benchmark:

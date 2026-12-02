@@ -18,7 +18,7 @@ TOPO_CLASSES = {"BLADDER", "BREAST", "CNS", "COLORECTAL", "ESOPHAGOGASTRIC", "GE
                 "HEPATO", "LUNG", "MBL", "MESOTHELIOMA", "NEUROBLASTOMA", "PANCREATOBILIARY", "PROSTATE", "RENAL",
                 "RETINOBLASTOMA", "SKIN_AND_MELANOMA", "SOFT_TISSUE", "THYROID", "UVEAL_MEL"}
 COLUMNS = ["sample", "expected_from", "expected", "Pred1", "Conf1", "Pred2", "Conf2", "Pred3", "Conf3", "tier",
-           "status", "comment", "sex", "usable_mutations", "cna_observed_bin_fraction"]
+           "status", "comment", "sex", "usable_mutations", "usable_svs", "cna_observed_bin_fraction"]
 
 
 def expected_classes(classes_file, value):

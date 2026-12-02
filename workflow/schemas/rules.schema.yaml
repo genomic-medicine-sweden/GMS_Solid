@@ -487,6 +487,11 @@ properties:
           msk_isoforms:
             type: string
             description: MSKCC isoform overrides
+          fusions:
+            type: array
+            items:
+              type: string
+            description: filtered DNA fusion reports (JuLI, FuSeq_WES), when DNA fusion calling is run for the sample
       output:
         type: object
         description: list of outputs
@@ -496,10 +501,13 @@ properties:
             description: TOPO mutation input (MAF with GENIE v20 gene symbols)
           seg:
             type: string
-            description: TOPO copy number input (SEG with raw GATK log2 ratios)
+            description: TOPO copy number input (SEG with the raw log2 ratios of cnv_caller)
           sex:
             type: string
             description: inferred sex and the chrX heterozygous SNP counts
+          sv:
+            type: string
+            description: TOPO SV input (one row per fusion gene pair; only a header without fusion reports)
   topo_predict:
     type: object
     description: input and output parameters for topo_predict
@@ -517,6 +525,9 @@ properties:
           sex:
             type: string
             description: inferred sex
+          sv:
+            type: string
+            description: TOPO SV input; given to TOPO only when DNA fusion calling is run for the sample
       output:
         type: object
         description: list of outputs

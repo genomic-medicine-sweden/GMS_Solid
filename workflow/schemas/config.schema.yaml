@@ -860,6 +860,11 @@ properties:
         type: string
         enum: ["gatk", "cnvkit", "jumble"]
         description: CNV caller (CALLER in the svdb query VCF) whose segments are used as TOPO copy number input (default gatk)
+      dna_fusions:
+        type: boolean
+        description: >-
+          give TOPO the DNA fusions (filtered JuLI and FuSeq_WES) as SV input for samples that get DNA fusion
+          calling (default true)
       genome:
         type: string
         enum: ["hg19", "hg38"]

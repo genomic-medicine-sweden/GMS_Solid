@@ -11,6 +11,12 @@ which variants to report.
 Copy number: the segments of one caller (cnv_caller: gatk, cnvkit or jumble) in the svdb query
 VCF, with the raw log2 ratio (LOG_ODDS_RATIO) as seg.mean.
 
+Structural variants: the DNA fusion reports made for the sample (filtered JuLI, columns GeneA and
+GeneB, and filtered FuSeq_WES, column fusion as GENEA--GENEB) become one SV row per gene pair, with
+GENIE v20 symbols. In JuLI gene fields, Compl_ is removed, Flanking_ fields (breakpoint outside a
+gene) are left out and of genes joined by & the first is used. A pair called by both callers is kept
+once. Without fusion reports the SV table has only a header.
+
 Sex: SNPs on chrX outside the PARs in the germline VCF, counted with VAF 0.05-0.95 (wide) and
 0.2-0.8 (narrow). A count >= 30 is Female and <= 20 Male, using the wide count first and the
 narrow count when the wide count is between the limits; Unknown if both are. The wide window keeps
@@ -32,6 +38,7 @@ FEMALE_MIN_HET, MALE_MAX_HET = 30, 20
 WIDE_AF = (0.05, 0.95)
 NARROW_AF = (0.2, 0.8)
 SEG_COLUMNS = ["ID", "chrom", "loc.start", "loc.end", "num.mark", "seg.mean"]
+SV_COLUMNS = ["Sample_Id", "Site1_Hugo_Symbol", "Site2_Hugo_Symbol", "SV_Status", "Class", "Caller"]
 MAF_COLUMNS = ["Hugo_Symbol", "Chromosome", "Start_Position", "End_Position", "Reference_Allele", "Tumor_Seq_Allele2",
                "Variant_Classification", "Variant_Type", "Tumor_Sample_Barcode"]
 
@@ -200,6 +207,37 @@ def cnv_segments(svdb_vcf, sample, caller):
     return pd.DataFrame(rows, columns=SEG_COLUMNS)
 
 
+def fusion_gene(name):
+    """GENIE gene symbol from a fusion caller's gene field, or "" when the breakpoint is outside a gene."""
+    name = str(name).strip()
+    if name.startswith("Flanking_"):
+        return ""
+    gene = name.removeprefix("Compl_").split("&")[0].strip()
+    if gene in ("", ".", "NA", "nan"):
+        return ""
+    return GENIE_SYMBOLS.get(gene, gene)
+
+
+def fusion_calls(path):
+    """(gene1, gene2, event, caller) per call in a filtered JuLI or FuSeq_WES report."""
+    df = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)
+    if "fusion" in df.columns:
+        pairs = [f.partition("--") for f in df["fusion"]]
+        return [(fusion_gene(a), fusion_gene(b), "FUSION", "FuSeq_WES") for a, _, b in pairs]
+    return [(fusion_gene(a), fusion_gene(b), e, "JuLI") for a, b, e in zip(df.GeneA, df.GeneB, df.Event)]
+
+
+def sv_table(fusion_files, sample):
+    rows, seen = [], set()
+    for path in fusion_files:
+        for a, b, event, caller in fusion_calls(path):
+            pair = tuple(sorted({a, b} - {""}))
+            if pair and pair not in seen:
+                seen.add(pair)
+                rows.append([sample, a, b, "SOMATIC", event, caller])
+    return pd.DataFrame(rows, columns=SV_COLUMNS)
+
+
 def infer_sex(germline_vcf, genome):
     """Sex and the VAF 0.2-0.8 and 0.05-0.95 counts of chrX SNPs outside the PARs."""
     par1_end, par2_start = PAR[genome]
@@ -233,6 +271,9 @@ def main(snakemake):
                    p.germline_filter, p.min_vaf, p.max_pop_af)
     maf.to_csv(o.maf, sep="\t", index=False)
     cnv_segments(i.svdb_vcf, p.sample, p.cnv_caller).to_csv(o.seg, sep="\t", index=False)
+    fusions = getattr(i, "fusions", [])
+    fusions = [fusions] if isinstance(fusions, str) else list(fusions)
+    sv_table(fusions, p.sample).to_csv(o.sv, sep="\t", index=False)
     sex, narrow, wide = infer_sex(i.germline_vcf, p.genome)
     pd.DataFrame([{"sample": p.sample, "sex": sex, "chrX_het_snps": narrow, "chrX_het_snps_wide": wide}]).to_csv(
         o.sex, sep="\t", index=False)
