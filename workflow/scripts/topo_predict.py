@@ -6,9 +6,12 @@ hg38 input is lifted over to hg19 by TOPO; the chain file is read from TOPO_LIFT
 the container) instead of being downloaded. The prediction table has one row: SAMPLE_ID, Pred1-3
 and Conf1-3 (calibrated probabilities), TOPO status, confidence tier, model mode, no-call reason,
 input counts and sex. A sample TOPO cannot call (TECHNICAL_NO_CALL) has empty predictions.
+TOPO's progress messages (INFO), such as when SHAP starts and how long it took, and Python warnings
+are written to the rule's log file; the font subsetting messages of the PDF report are left out.
 """
 import glob
 import json
+import logging
 import os
 from pathlib import Path
 
@@ -41,12 +44,25 @@ def prediction_row(sample, out, payload, sex):
     return row
 
 
+def setup_logging(log_file):
+    handler = logging.FileHandler(log_file) if log_file else logging.StreamHandler()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+                        handlers=[handler], force=True)
+    logging.captureWarnings(True)
+    logging.getLogger("fontTools").setLevel(logging.WARNING)
+
+
 def main(snakemake):
+    log = getattr(snakemake, "log", None)
+    setup_logging(log[0] if log else None)
+
     import torch
     from tissue_classifier.config import PipelineConfig
     from tissue_classifier.pipeline import run_pipeline
 
     torch.set_num_threads(snakemake.threads)
+    logging.info("TOPO on %s: %d threads, %d SHAP permutations", snakemake.params.sample, snakemake.threads,
+                 snakemake.params.shap_permutations)
     use_local_liftover_chain()
     p = snakemake.params
     sex = pd.read_csv(snakemake.input.sex, sep="\t", dtype=str).sex.iloc[0]
