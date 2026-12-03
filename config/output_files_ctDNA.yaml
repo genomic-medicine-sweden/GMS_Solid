@@ -758,3 +758,27 @@ files:
     types:
       - T
       - N
+  - name: TOPO tissue of origin
+    input: biomarker/topo/{sample}_{type}.topo.tsv
+    output: results/dna/{sample}_{type}/biomarker/{sample}_{type}.topo.tsv
+    types:
+      - T
+      - N
+  - name: TOPO report HTML
+    input: biomarker/topo/{sample}_{type}/report.html
+    output: results/dna/{sample}_{type}/biomarker/{sample}_{type}.topo_report.html
+    types:
+      - T
+      - N
+  - name: TOPO report PDF
+    input: biomarker/topo/{sample}_{type}/report.pdf
+    output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.topo_report.pdf
+    types:
+      - T
+      - N
+  - name: TOPO prediction JSON
+    input: biomarker/topo/{sample}_{type}/prediction.json
+    output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.topo_prediction.json
+    types:
+      - T
+      - N

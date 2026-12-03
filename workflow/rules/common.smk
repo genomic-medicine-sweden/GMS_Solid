@@ -358,6 +358,35 @@ def resolve_dynamic_analyskod_path(wildcards, file_def):
     return full_path
 
 
+TOPO_FUSION_INPUTS = [
+    "fusions/juli_call/{sample}_{type}.annotated.filtered.txt",
+    "fusions/filter_fuseq_wes/{sample}_{type}.fuseq_wes.report.csv",
+]
+
+
+def get_topo_fusion_input(wildcards):
+    """Filtered DNA fusion reports (JuLI, FuSeq_WES) that the output files request for this sample."""
+    if not config.get("topo_input", {}).get("dna_fusions", True):
+        return []
+    analyskod = samples.loc[wildcards.sample].get("analyskod", "")
+    files = []
+    for filedef in output_spec["files"]:
+        if filedef["input"] not in TOPO_FUSION_INPUTS or wildcards.type not in filedef["types"]:
+            continue
+        if "config_key" in filedef and not config_value_set(filedef["config_key"]):
+            continue
+        if "analyskod" in filedef and analyskod not in filedef["analyskod"]:
+            continue
+        files.append(filedef["input"].format(sample=wildcards.sample, type=wildcards.type))
+    return sorted(set(files))
+
+
+def get_topo_expected_from(wildcards):
+    column = config.get("topo_check", {}).get("metadata_column", "analyskod")
+    value = get_sample(samples, wildcards).get(column, "")
+    return "" if pd.isna(value) else str(value)
+
+
 def get_all_report_inputs(wildcards):
     """
     Iterates through the general_report file list and resolves paths.

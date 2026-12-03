@@ -846,6 +846,87 @@ properties:
           provisional cut-off, one-sided binomial p-value of the low_frequency_ratio C>T count against the
           flank rate below this (with elevated_ratio) is "elevated" (default 0.01)
 
+  topo_input:
+    type: object
+    description: parameters for topo_input, which makes the TOPO tissue-of-origin input files
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container (the TOPO container, which includes vcf2maf-py)
+      cnv_caller:
+        type: string
+        enum: ["gatk", "cnvkit", "jumble"]
+        description: CNV caller (CALLER in the svdb query VCF) whose segments are used as TOPO copy number input (default gatk)
+      dna_fusions:
+        type: boolean
+        description: >-
+          give TOPO the DNA fusions (filtered JuLI and FuSeq_WES) as SV input for samples that get DNA fusion
+          calling (default true)
+      genome:
+        type: string
+        enum: ["hg19", "hg38"]
+        description: genome build of the input; TOPO lifts hg38 over to hg19 (default hg19)
+      germline_filter:
+        type: boolean
+        description: >-
+          keep only hotspot variants, or variants with VAF >= min_vaf and MAX_AF and 1000G AF <= max_pop_af
+          (default true)
+      max_pop_af:
+        type: number
+        description: highest MAX_AF and 1000G AF for a non-hotspot variant with the germline filter (default 0.0001)
+      min_vaf:
+        type: number
+        description: lowest VAF for a non-hotspot variant with the germline filter (default 0.05)
+      msk_isoforms:
+        type: string
+        description: MSKCC isoform overrides (enst_id, gene_name, refseq_id) used to choose the transcript per gene
+  topo_predict:
+    type: object
+    description: parameters for topo_predict, which runs TOPO
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container
+      shap_permutations:
+        type: integer
+        description: SHAP permutations for the feature explanations in the TOPO report; 0 skips SHAP (default 0)
+  topo_check:
+    type: object
+    description: parameters for topo_check, which compares the TOPO prediction with the tumour type in samples.tsv
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container
+      expected_classes:
+        type: string
+        description: >-
+          optional TSV with columns value and topo_classes ('|'-separated TOPO classes expected for a value in
+          metadata_column); a value not in the file is used as it is when it consists of TOPO class names
+      flag_min_probability:
+        type: number
+        description: >-
+          lowest top-class probability at which a sample whose expected classes are not in TOPO's top 3 gets
+          status FLAG; below it the status is UNCERTAIN (default 0.46)
+      flag_probability:
+        type: number
+        description: >-
+          a top class that is not expected for the sample gives status FLAG at this probability or higher,
+          also when an expected class is in the top 3 (default 0.73)
+      metadata_column:
+        type: string
+        description: >-
+          samples.tsv column with the tumour type the prediction is compared with (default analyskod); samples
+          without a value get status NOT_CHECKED
+
 required:
   - samples
   - units

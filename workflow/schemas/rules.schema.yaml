@@ -461,3 +461,109 @@ properties:
             description: >-
               call table (metric, value, cutoff, result) with the provisional UV call, supporting and warning
               metrics, the low-frequency hotspot vs flank result and a manual review flag
+  topo_input:
+    type: object
+    description: input and output parameters for topo_input
+    properties:
+      input:
+        type: object
+        description: list of inputs
+        properties:
+          vcf:
+            type: string
+            description: hard-filtered exon VCF annotated by VEP without --pick (all transcripts)
+          svdb_vcf:
+            type: string
+            description: svdb query CNV VCF; the segments of the caller set by cnv_caller are used
+          germline_vcf:
+            type: string
+            description: germline VCF used for sex inference from heterozygous chrX SNPs outside the PARs
+          hotspots:
+            type: string
+            description: hotspot list (hotspot_report all); hotspot and indel positions pass the germline filter
+          chr_translation:
+            type: string
+            description: chromosome name to NC ID translation for the hotspot list
+          msk_isoforms:
+            type: string
+            description: MSKCC isoform overrides
+          fusions:
+            type: array
+            items:
+              type: string
+            description: filtered DNA fusion reports (JuLI, FuSeq_WES), when DNA fusion calling is run for the sample
+      output:
+        type: object
+        description: list of outputs
+        properties:
+          maf:
+            type: string
+            description: TOPO mutation input (MAF with GENIE v20 gene symbols)
+          seg:
+            type: string
+            description: TOPO copy number input (SEG with the raw log2 ratios of cnv_caller)
+          sex:
+            type: string
+            description: inferred sex and the chrX heterozygous SNP counts
+          sv:
+            type: string
+            description: TOPO SV input (one row per fusion gene pair; only a header without fusion reports)
+  topo_predict:
+    type: object
+    description: input and output parameters for topo_predict
+    properties:
+      input:
+        type: object
+        description: list of inputs
+        properties:
+          maf:
+            type: string
+            description: TOPO mutation input
+          seg:
+            type: string
+            description: TOPO copy number input
+          sex:
+            type: string
+            description: inferred sex
+          sv:
+            type: string
+            description: TOPO SV input; given to TOPO only when DNA fusion calling is run for the sample
+      output:
+        type: object
+        description: list of outputs
+        properties:
+          tsv:
+            type: string
+            description: >-
+              one-row prediction table with the top 3 classes and probabilities, tier, status, model mode,
+              no-call reason and input counts
+          json:
+            type: string
+            description: TOPO prediction.json with all 22 class probabilities and QC values
+          html:
+            type: string
+            description: TOPO report as a self-contained HTML file
+          pdf:
+            type: string
+            description: TOPO report as PDF
+  topo_check:
+    type: object
+    description: input and output parameters for topo_check
+    properties:
+      input:
+        type: object
+        description: list of inputs
+        properties:
+          prediction:
+            type: string
+            description: one-row TOPO prediction table
+          classes:
+            type: string
+            description: optional TOPO classes expected per value of metadata_column
+      output:
+        type: object
+        description: list of outputs
+        properties:
+          tsv:
+            type: string
+            description: prediction with the expected classes and status (OK, FLAG, UNCERTAIN, NO_CALL or NOT_CHECKED)
