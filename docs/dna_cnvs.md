@@ -256,7 +256,7 @@ In addition to the tsv report, an interactive HTML report is generated which pro
 | CNV results table | Filtered and unfiltered CNV calls from all callers, togglable per caller |
 | Extra tables | Additional TSV-based tables (e.g. small CNVs, 1p19q, chromosomal arm events) |
 | Gene color toggle | Toggle to apply per-gene role colors to annotated genes in the chromosome plot |
-| Somatic variants | Hard-filtered somatic SNVs/indels shown as markers below the log₂-ratio panel in the chromosome plot; hover shows gene, protein (or cDNA) change, position and VAF. Only cancer genes are shown unless **All genes** is checked. Synonymous and non-coding variants are left out |
+| Somatic variants | Hard-filtered somatic SNVs/indels shown as markers below the log₂-ratio panel in the chromosome plot; hover shows gene, protein (or cDNA) change, position and VAF. Only variants in the highlighted genes are shown unless **All genes** is checked. Synonymous and non-coding variants are left out |
 
 ### Configuration
 
