@@ -5,8 +5,11 @@ and reported as expected_from. The expected TOPO classes are looked up in the op
 file (columns value and topo_classes, '|'-separated). A value missing from the file is used as it
 is when it consists of TOPO class names (e.g. LUNG or BREAST|GYN).
 status:
-    FLAG         none of the expected classes is in TOPO's top 3, or the top class is another class
-                 with probability >= flag_probability; check for a sample mix-up or another primary
+    FLAG         none of the expected classes is in TOPO's top 3 and the top class has probability
+                 >= flag_min_probability, or the top class is another class with probability
+                 >= flag_probability; check for a sample mix-up or another primary
+    UNCERTAIN    none of the expected classes is in TOPO's top 3, but the top class has probability
+                 < flag_min_probability; TOPO has too little signal to point to a mix-up
     OK           otherwise
     NO_CALL      TOPO could not make a prediction (see no_call_reason)
     NOT_CHECKED  the sample has no value, or the value gives no TOPO classes (e.g. CUP or a
@@ -33,24 +36,27 @@ def expected_classes(classes_file, value):
     return names if set(names) <= TOPO_CLASSES else []
 
 
-def check(prediction, expected, flag_probability):
+def check(prediction, expected, flag_probability, flag_min_probability):
     """Status and comment for one prediction row (dict)."""
     if not prediction.get("Pred1"):
         return "NO_CALL", prediction.get("no_call_reason", "")
     if not expected:
         return "NOT_CHECKED", "no expected TOPO classes for this sample"
     top3 = [prediction.get(f"Pred{i}") for i in (1, 2, 3)]
+    conf1 = float(prediction["Conf1"])
     if not set(expected) & set(top3):
+        if conf1 < flag_min_probability:
+            return "UNCERTAIN", f"expected class not in TOPO top 3; top probability < {flag_min_probability}"
         return "FLAG", "expected class not in TOPO top 3"
-    if prediction["Pred1"] not in expected and float(prediction["Conf1"]) >= flag_probability:
+    if prediction["Pred1"] not in expected and conf1 >= flag_probability:
         return "FLAG", f"another class with probability >= {flag_probability}"
     return "OK", ""
 
 
-def topo_check(prediction_file, classes_file, sample, value, flag_probability):
+def topo_check(prediction_file, classes_file, sample, value, flag_probability, flag_min_probability):
     prediction = pd.read_csv(prediction_file, sep="\t", dtype=str, keep_default_na=False).iloc[0].to_dict()
     expected = expected_classes(classes_file, value)
-    status, comment = check(prediction, expected, flag_probability)
+    status, comment = check(prediction, expected, flag_probability, flag_min_probability)
     row = {**prediction, "sample": sample, "expected_from": value, "expected": "|".join(expected),
            "status": status, "comment": comment}
     return pd.DataFrame([row]).reindex(columns=COLUMNS)
@@ -59,8 +65,8 @@ def topo_check(prediction_file, classes_file, sample, value, flag_probability):
 def main(snakemake):
     p = snakemake.params
     classes = getattr(snakemake.input, "classes", None) or None
-    topo_check(snakemake.input.prediction, classes, p.sample, p.expected_from,
-               p.flag_probability).to_csv(snakemake.output.tsv, sep="\t", index=False)
+    topo_check(snakemake.input.prediction, classes, p.sample, p.expected_from, p.flag_probability,
+               p.flag_min_probability).to_csv(snakemake.output.tsv, sep="\t", index=False)
 
 
 if __name__ == "__main__":

@@ -566,4 +566,4 @@ properties:
         properties:
           tsv:
             type: string
-            description: prediction with the expected classes and status (OK, FLAG, NO_CALL or NOT_CHECKED)
+            description: prediction with the expected classes and status (OK, FLAG, UNCERTAIN, NO_CALL or NOT_CHECKED)

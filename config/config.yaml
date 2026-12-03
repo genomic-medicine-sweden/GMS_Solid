@@ -571,6 +571,7 @@ tmb_cnv_aware_umi:
 
 topo_check:
   expected_classes: "config/topo/analyskod_classes.tsv"
+  flag_min_probability: 0.46
   flag_probability: 0.73
   metadata_column: "analyskod"
 

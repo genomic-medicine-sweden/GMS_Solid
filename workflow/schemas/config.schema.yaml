@@ -911,11 +911,16 @@ properties:
         description: >-
           optional TSV with columns value and topo_classes ('|'-separated TOPO classes expected for a value in
           metadata_column); a value not in the file is used as it is when it consists of TOPO class names
+      flag_min_probability:
+        type: number
+        description: >-
+          lowest top-class probability at which a sample whose expected classes are not in TOPO's top 3 gets
+          status FLAG; below it the status is UNCERTAIN (default 0.46)
       flag_probability:
         type: number
         description: >-
-          a top class that is not expected for the sample gives status FLAG at this probability or higher
-          (default 0.73)
+          a top class that is not expected for the sample gives status FLAG at this probability or higher,
+          also when an expected class is in the top 3 (default 0.73)
       metadata_column:
         type: string
         description: >-

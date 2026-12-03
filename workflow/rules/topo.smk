@@ -96,6 +96,7 @@ rule topo_check:
         sample="{sample}_{type}",
         expected_from=get_topo_expected_from,
         flag_probability=config.get("topo_check", {}).get("flag_probability", 0.73),
+        flag_min_probability=config.get("topo_check", {}).get("flag_min_probability", 0.46),
     log:
         "biomarker/topo/{sample}_{type}.topo_check.log",
     benchmark:

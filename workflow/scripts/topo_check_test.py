@@ -42,31 +42,36 @@ class TestTopoCheck(unittest.TestCase):
 
     def test_ok(self):
         p = prediction(["LUNG", "BREAST", "GYN"], [0.9, 0.05, 0.02])
-        self.assertEqual(check(p, ["LUNG"], 0.73)[0], "OK")
+        self.assertEqual(check(p, ["LUNG"], 0.73, 0.46)[0], "OK")
 
     def test_ok_low_confidence_other_class(self):
         p = prediction(["BREAST", "LUNG", "GYN"], [0.6, 0.3, 0.05])
-        self.assertEqual(check(p, ["LUNG"], 0.73)[0], "OK")
+        self.assertEqual(check(p, ["LUNG"], 0.73, 0.46)[0], "OK")
 
     def test_flag_not_in_top3(self):
+        p = prediction(["BREAST", "GYN", "COLORECTAL"], [0.46, 0.3, 0.1])
+        self.assertEqual(check(p, ["LUNG"], 0.73, 0.46), ("FLAG", "expected class not in TOPO top 3"))
+
+    def test_uncertain_not_in_top3_low_probability(self):
         p = prediction(["BREAST", "GYN", "COLORECTAL"], [0.4, 0.3, 0.1])
-        self.assertEqual(check(p, ["LUNG"], 0.73), ("FLAG", "expected class not in TOPO top 3"))
+        self.assertEqual(check(p, ["LUNG"], 0.73, 0.46),
+                         ("UNCERTAIN", "expected class not in TOPO top 3; top probability < 0.46"))
 
     def test_flag_confident_other_class(self):
         p = prediction(["BREAST", "LUNG", "GYN"], [0.73, 0.2, 0.05])
-        self.assertEqual(check(p, ["LUNG"], 0.73)[0], "FLAG")
+        self.assertEqual(check(p, ["LUNG"], 0.73, 0.46)[0], "FLAG")
 
     def test_any_expected_class_counts(self):
         p = prediction(["PROSTATE", "LUNG", "BLADDER"], [0.95, 0.03, 0.01])
-        self.assertEqual(check(p, ["PROSTATE", "GYN", "BREAST"], 0.73)[0], "OK")
+        self.assertEqual(check(p, ["PROSTATE", "GYN", "BREAST"], 0.73, 0.46)[0], "OK")
 
     def test_not_checked(self):
         p = prediction(["LUNG", "BREAST", "GYN"], [0.9, 0.05, 0.02])
-        self.assertEqual(check(p, [], 0.73)[0], "NOT_CHECKED")
+        self.assertEqual(check(p, [], 0.73, 0.46)[0], "NOT_CHECKED")
 
     def test_no_call(self):
         p = {"Pred1": "", "no_call_reason": "CNA coverage too low"}
-        self.assertEqual(check(p, ["LUNG"], 0.73), ("NO_CALL", "CNA coverage too low"))
+        self.assertEqual(check(p, ["LUNG"], 0.73, 0.46), ("NO_CALL", "CNA coverage too low"))
 
     def test_topo_check_table(self):
         path = os.path.join(self.tmp.name, "prediction.tsv")
@@ -74,7 +79,7 @@ class TestTopoCheck(unittest.TestCase):
             fh.write("SAMPLE_ID\tPred1\tConf1\tPred2\tConf2\tPred3\tConf3\ttier\tstatus\tno_call_reason\t"
                      "usable_mutations\tcna_observed_bin_fraction\tsex\n")
             fh.write("S1_T\tCOLORECTAL\t0.95\tLUNG\t0.02\tGYN\t0.01\tHIGH\tSUCCESS\t\t7\t0.98\tFemale\n")
-        df = topo_check(path, self.classes, "S1_T", "GMSLUN", 0.73)
+        df = topo_check(path, self.classes, "S1_T", "GMSLUN", 0.73, 0.46)
         self.assertEqual(df.iloc[0]["sample"], "S1_T")
         self.assertEqual(df.iloc[0]["expected_from"], "GMSLUN")
         self.assertEqual(df.iloc[0]["expected"], "LUNG")
