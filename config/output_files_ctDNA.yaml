@@ -608,6 +608,12 @@ files:
     types:
       - T
       - N
+  - name: Jumble overview plot
+    input: cnv_sv/jumble_run/{sample}_{type}/{sample}_{type}.png
+    output: results/dna/{sample}_{type}/additional_files/cnv/{sample}_{type}.jumble.png
+    types:
+      - T
+      - N
   - name: Germline vcf used in CNV analysis
     input: snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.filter.germline.exclude.blacklist.vcf.gz
     output: results/dna/{sample}_{type}/additional_files/cnv/{sample}_{type}.germline.vcf.gz
