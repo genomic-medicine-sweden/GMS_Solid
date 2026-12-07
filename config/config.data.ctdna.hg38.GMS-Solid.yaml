@@ -1,0 +1,101 @@
+# ctDNA overlay for GMS-Solid (hg38), layered after config/config.data.hg38.GMS-Solid.yaml.
+# PoN-type files (marked TODO) point to the GMS-Solid FFPE hg38 panels until cfDNA panels exist.
+PROJECT_DESIGN_DATA: ""
+PROJECT_PON_DATA: ""
+PROJECT_REF_DATA: ""
+
+deduplication: "umi"
+
+general_report: "config/reports/general_report.umi.yaml"
+output: "config/output_files_ctDNA.yaml"
+
+reference:
+  # TODO: replace with GMS-Solid cfDNA panels
+  background: "{{PROJECT_PON_DATA}}/GMS560/Background/background_panel_novaseqX_GMS-Solid_Uppsala_8_hg38.tsv"
+  artifacts: "{{PROJECT_PON_DATA}}/GMS560/Artifact/artifact_panel_novaseqX_GMS-Solid_Uppsala_8_hg38.tsv"
+  design_intervals_gatk_cnv: "{{PROJECT_DESIGN_DATA}}/GMS560/design/gatk.preprocessed.novaseqX_GMS-Solid_Uppsala_8_hg38.interval_list"
+
+bwa_mem:
+  extra: "-Y"
+
+bwa_mem2:
+  extra: "-Y"
+
+cnvkit_batch:
+  # TODO: replace with GMS-Solid cfDNA PoN
+  normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/cnvkit_novaseqX_GMS-Solid_Uppsala_8_hg38.tsv"
+
+cnvkit_batch_hrd:
+  # TODO: replace with GMS-Solid cfDNA PoN
+  normal_reference_hrd: "{{PROJECT_PON_DATA}}/GMS560/PoN/cnvkit_novaseqX_GMS-Solid_Uppsala_8_hg38.tsv"
+
+fragmentomics_fragment_length_patient_score:
+  reference_set: "{{PROJECT_DESIGN_DATA}}/GMS560/design/vessies_reference_set.txt"
+
+fragmentomics_metrics:
+  canonical_cds_bed: "{{PROJECT_DESIGN_DATA}}/GMS560/fragmentomics_measures/GMS560_canonical_exons.hg38.bed"
+  exon_sizes: "{{PROJECT_DESIGN_DATA}}/GMS560/fragmentomics_measures/UCSC_hg38_exon_sizes.tsv"
+  tfbs_midpoints: "{{PROJECT_DESIGN_DATA}}/GMS560/fragmentomics_measures/Homo_sapiens_meta_clusters_hg38_midpoint_top5k_sorted.bed.gz"
+  atac_peaks: "{{PROJECT_DESIGN_DATA}}/GMS560/fragmentomics_measures/TCGA_ATAC_peak.all.probeMap.simple.hg38.bed"
+  exon_strand_mapping: "{{PROJECT_DESIGN_DATA}}/GMS560/fragmentomics_measures/GMS560_canonical_exons.hg38.bed"
+
+fgbio_call_overlapping_consensus_bases:
+  agrement_strategy: "Consensus"
+  disagrement_strategy: "Consensus"
+
+ichorcna_offtarget_read_counter:
+  # Matches the 100 kb gc/map wigs set in config.data.hg38.GMS-Solid.yaml
+  window: 100000
+
+ichorcna_offtarget_run:
+  # TODO: replace with GMS-Solid cfDNA PoN
+  normal_panel: "{{PROJECT_PON_DATA}}/GMS560/PoN/ichorcna_offtarget_novaseqX_GMS-Solid_Uppsala_8_hg38.rds"
+
+gatk_denoise_read_counts:
+  # TODO: replace with GMS-Solid cfDNA PoN
+  normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/gatk_cnv_novaseqX_GMS-Solid_Uppsala_8_hg38.hdf5"
+
+jumble_run:
+  # TODO: replace with GMS-Solid cfDNA PoN
+  normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/jumble_novaseqX_GMS-Solid_Uppsala_8_hg38_261007.RDS"
+
+msisensor_pro:
+  # TODO: replace with GMS-Solid cfDNA PoN
+  PoN: "{{PROJECT_PON_DATA}}/GMS560/PoN/Msisensor_pro_reference_novaseqX_GMS-Solid_Uppsala_8_hg38.list_baseline"
+
+msisensor_pro_filter_sites:
+  # TODO: replace with GMS-Solid cfDNA PoN
+  PoN: "{{PROJECT_PON_DATA}}/GMS560/PoN/Msisensor_pro_reference_novaseqX_GMS-Solid_Uppsala_8_hg38.list_baseline"
+
+purecn:
+  # TODO: replace with GMS-Solid cfDNA PoN
+  extra: "--model betabin --mapping-bias-file {{PROJECT_PON_DATA}}/GMS560/PoN/purecn/mapping_bias_novaseqX_GMS-Solid_Uppsala_8_hg38.rds"
+  normaldb: "{{PROJECT_PON_DATA}}/GMS560/PoN/purecn/normalDB_novaseqX_GMS-Solid_Uppsala_8_hg38.rds"
+
+svdb_query:
+  # TODO: replace with GMS-Solid cfDNA PoN
+  db_string: "--db {{PROJECT_PON_DATA}}/GMS560/PoN/SVDB/normal_novaseqX_GMS-Solid_Uppsala_8_hg38.vcf --out_frq Twist_AF --out_occ Twist_OCC"
+
+tmb_umi:
+  # TODO: replace with GMS-Solid cfDNA artifact panel
+  artifacts: "{{PROJECT_PON_DATA}}/GMS560/Artifact/artifact_panel_novaseqX_GMS-Solid_Uppsala_8_hg38.tsv"
+  filter_genes: "{{PROJECT_DESIGN_DATA}}/GMS560/tmb/tmb_filter_genes.txt"
+  filter_regions:
+    - "{{PROJECT_DESIGN_DATA}}/GMS560/annotation/ENCODE_problematic_regions_hg38.bed"
+    - "{{PROJECT_DESIGN_DATA}}/GMS560/annotation/segmental_dup_regions_hg38.bed"
+    - "{{PROJECT_DESIGN_DATA}}/GMS560/annotation/simple_repeat_regions_hg38.bed"
+    - "{{PROJECT_DESIGN_DATA}}/GMS560/annotation/windowmaskSdust_repetetive_regions_hg38.bed"
+
+tmb_cnv_aware_umi:
+  # TODO: replace with GMS-Solid cfDNA artifact panel
+  artifacts: "{{PROJECT_PON_DATA}}/GMS560/Artifact/artifact_panel_novaseqX_GMS-Solid_Uppsala_8_hg38.tsv"
+  filter_genes: "{{PROJECT_DESIGN_DATA}}/GMS560/tmb/tmb_filter_genes.txt"
+  filter_regions:
+    - "{{PROJECT_DESIGN_DATA}}/GMS560/annotation/ENCODE_problematic_regions_hg38.bed"
+    - "{{PROJECT_DESIGN_DATA}}/GMS560/annotation/segmental_dup_regions_hg38.bed"
+    - "{{PROJECT_DESIGN_DATA}}/GMS560/annotation/simple_repeat_regions_hg38.bed"
+    - "{{PROJECT_DESIGN_DATA}}/GMS560/annotation/windowmaskSdust_repetetive_regions_hg38.bed"
+
+merge_cnv_json:
+  somatic_vcf: snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.artifact_annotated.hotspot_annotated.background_annotated.duplex_annotated.include.exon.filter.snv_hard_filter_umi.vcf
+  somatic_min_af: 0
