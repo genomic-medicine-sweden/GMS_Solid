@@ -1,0 +1,14 @@
+value	topo_classes	description
+GMSBRC	PROSTATE|GYN|BREAST|PANCREATOBILIARY	BRCA test (prostate, ovarian, breast, pancreatic cancer)
+GMSCRC	COLORECTAL	Colorectal cancer
+GMSGIS	GIST	Gastrointestinal stromal tumour
+GMSLUN	LUNG	Non-small cell lung cancer
+GMSMEL	SKIN_AND_MELANOMA|UVEAL_MEL	Melanoma
+GMSTYR	THYROID	Thyroid cancer
+GMSMTC	THYROID	Medullary thyroid cancer
+GMSENC	GYN	Endometrial cancer
+GMSURO	BLADDER	Bladder cancer
+GMSCNS	CNS	CNS tumour
+GMSPIK	BREAST	Breast cancer
+GMSVAS		Vascular malformation (not cancer)
+GMS560		Whole panel, tumour type not given
