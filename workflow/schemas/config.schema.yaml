@@ -895,7 +895,7 @@ properties:
         description: name or path to docker/singularity container
       shap_permutations:
         type: integer
-        description: SHAP permutations for the feature explanations in the TOPO report; 0 skips SHAP (default 0)
+        description: SHAP permutations for the feature explanations in the TOPO report; 0 skips SHAP (default 4)
   topo_check:
     type: object
     description: parameters for topo_check, which compares the TOPO prediction with the tumour type in samples.tsv

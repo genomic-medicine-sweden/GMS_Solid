@@ -589,7 +589,7 @@ topo_input:
 
 topo_predict:
   container: "docker://hydragenetics/topo:2.0.0"
-  shap_permutations: 0
+  shap_permutations: 4
 
 vardict:
   container: "docker://hydragenetics/vardict:1.8.3"
