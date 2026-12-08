@@ -44,6 +44,28 @@ files:
     input: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.jumble_gis.csv
     nav_header: Biomarkers
   
+  - name: TOPO tissue of origin
+    type: file_table
+    description: >-
+      Tissue of origin predicted by TOPO from mutations and copy number (top 3 classes with calibrated
+      probabilities; tier HIGH from 0.73, STANDARD from 0.46). expected_from is the sample's tumour type in samples.tsv
+      (analyskod by default) and expected the TOPO classes it gives. status FLAG means that none of the expected
+      classes is in the top 3 while the top class has probability 0.46 or more, or that another class has
+      probability 0.73 or more; check for a sample mix-up or another primary. UNCERTAIN means that none of the
+      expected classes is in the top 3 but the top class has probability below 0.46; TOPO has too little
+      signal to point to a mix-up. NOT_CHECKED means the sample has no expected class (e.g. CUP or ctDNA). sex (inferred
+      from chrX SNPs), usable_mutations (mutations in TOPO's genes), usable_svs (DNA fusions in TOPO's genes;
+      empty when DNA fusion calling is not run) and cna_observed_bin_fraction (share of TOPO's copy number bins
+      covered by segments) are the inputs TOPO used; few mutations or a low bin fraction explain a weak call or a
+      NO_CALL.
+    input: results/dna/{sample}_{type}/biomarker/{sample}_{type}.topo.tsv
+    nav_header: Tissue of origin
+  - name: TOPO report
+    type: file_link
+    input: results/dna/{sample}_{type}/biomarker/{sample}_{type}.topo_report.html
+    description: File link to the TOPO report with the probabilities of all classes and the features behind the top 3
+    nav_header: Tissue of origin
+
   - name: PureCN TC
     type: file_table
     input: results/dna/{sample}_{type}/cnv/{sample}_{type}.purecn_purity_ploidity.csv
@@ -52,7 +74,7 @@ files:
   - name: ichorCNA purity (off-target)
     type: file_table
     input: results/dna/{sample}_{type}/additional_files/cnv/{sample}_{type}.ichorcna_purity.txt
-    description: Additional, exploratory tumor fraction/ploidy estimate from ichorCNA off-target read coverage. A high GC-Map correction MAD means noisy coverage.
+    description: Additional, exploratory tumor fraction/ploidy estimate from ichorCNA off-target read coverage. GC-Map correction MAD measures coverage noise - around 0.2 is typical for clinical FFPE samples, above 0.25 is unusually noisy.
     nav_header: CNV
   - name: CNV html
     type: file_link

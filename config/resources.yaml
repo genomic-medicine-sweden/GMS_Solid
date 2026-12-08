@@ -109,6 +109,10 @@ star_fusion:
   mem_mb: 49152
   mem_per_cpu: 6144
 
+topo_predict:
+  threads: 4
+  mem_mb: 32768
+
 vardict:
   time: "48:00:00"
 

@@ -91,15 +91,21 @@ properties:
       amp_chr_arm_cn_limit:
         type: number
         description: Lower limit of copy number to be included in calculation of chr_arm_fraction for duplications
+      amp_cn_limit:
+        type: number
+        description: Small amplifications with a copy number above this limit are reported
       baseline_fraction_limit:
         type: number
         description: Lower limit of fraction with neutral copy segments and neutral BAF values. A warning of potentially incorrect baseline is reported otherwise.
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      chrom_arm_size:
+        type: string
+        description: File with start and end positions of the chromosome arms
       container:
         type: string
         description: name or path to docker/singularity container
-      call_small_amplifications_cn_limit:
-        type: number
-        description: Upper limit of copy number to be reported as a small amplification.
       chr_arm_fraction:
         type: number
         description: Fraction of the chromosome arms that needs to be deleted
@@ -695,6 +701,27 @@ properties:
         type: number
         description: relatedness cutoff for considering two samples a match (default 0.7)
 
+  duplex_strand_bias:
+    type: object
+    description: parameters for duplex_strand_bias
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container
+      min_per_strand_reads:
+        type: integer
+        description: minimum fgbio aD/bD (per-strand consensus family size) for a read to count
+          as duplex confirmed; duplex-confirmed reads are canonicalized to a fixed strand
+          orientation by fgbio CallDuplexConsensusReads and are therefore excluded from the
+          SBF_NODUP/ODDRATIO_NODUP/ALD_NODUP strand-bias calculation
+      min_total_reads:
+        type: integer
+        description: minimum number of non-duplex-confirmed reads required at a position before
+          SBF_NODUP/ODDRATIO_NODUP/ALD_NODUP are computed; left unset (NA) otherwise
+
   estimate_ctdna_fraction:
     type: object
     description: parameters for estimate_ctdna_fraction
@@ -781,6 +808,124 @@ properties:
           trusting a local CN read at a purity where the read itself can't be
           trusted; also the lower bound of the self-consistent-purity search
 
+  uv_hotspots:
+    type: object
+    description: parameters for the experimental UV hotspot analysis (GMS-Solid hg38 only)
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container
+      positions:
+        type: string
+        description: >-
+          UV hotspot position table; the UV hotspot output files are only produced when this is set
+      min_alt:
+        type: integer
+        description: minimum C>T fragments for a hit (default 3)
+      min_vaf:
+        type: number
+        description: minimum C>T fraction for a hit (default 0.02)
+      uv_sites_hit:
+        type: integer
+        description: provisional cut-off, this many sites with a somatic hit or more gives UV_call "yes" (default 3)
+      possible_sites_hit:
+        type: integer
+        description: provisional cut-off, this many sites with a somatic hit or more gives UV_call "possible" (default 1)
+      elevated_ratio:
+        type: number
+        description: >-
+          provisional cut-off, low_frequency_ratio (C>T at hotspot positions without a hit vs the non-CpG
+          flank) at or above this (with elevated_p) is "elevated", which raises UV_call "no" to "possible"
+          (default 1.5)
+      elevated_p:
+        type: number
+        description: >-
+          provisional cut-off, one-sided binomial p-value of the low_frequency_ratio C>T count against the
+          flank rate below this (with elevated_ratio) is "elevated" (default 0.01)
+
+  topo_input:
+    type: object
+    description: parameters for topo_input, which makes the TOPO tissue-of-origin input files
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container (the TOPO container, which includes vcf2maf-py)
+      cnv_caller:
+        type: string
+        enum: ["gatk", "cnvkit", "jumble"]
+        description: CNV caller (CALLER in the svdb query VCF) whose segments are used as TOPO copy number input (default gatk)
+      dna_fusions:
+        type: boolean
+        description: >-
+          give TOPO the DNA fusions (filtered JuLI and FuSeq_WES) as SV input for samples that get DNA fusion
+          calling (default true)
+      genome:
+        type: string
+        enum: ["hg19", "hg38"]
+        description: genome build of the input; TOPO lifts hg38 over to hg19 (default hg19)
+      germline_filter:
+        type: boolean
+        description: >-
+          keep only hotspot variants, or variants with VAF >= min_vaf and MAX_AF and 1000G AF <= max_pop_af
+          (default true)
+      max_pop_af:
+        type: number
+        description: highest MAX_AF and 1000G AF for a non-hotspot variant with the germline filter (default 0.0001)
+      min_vaf:
+        type: number
+        description: lowest VAF for a non-hotspot variant with the germline filter (default 0.05)
+      msk_isoforms:
+        type: string
+        description: MSKCC isoform overrides (enst_id, gene_name, refseq_id) used to choose the transcript per gene
+  topo_predict:
+    type: object
+    description: parameters for topo_predict, which runs TOPO
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container
+      shap_permutations:
+        type: integer
+        description: SHAP permutations for the feature explanations in the TOPO report; 0 skips SHAP (default 4)
+  topo_check:
+    type: object
+    description: parameters for topo_check, which compares the TOPO prediction with the tumour type in samples.tsv
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container
+      expected_classes:
+        type: string
+        description: >-
+          optional TSV with columns value and topo_classes ('|'-separated TOPO classes expected for a value in
+          metadata_column); a value not in the file is used as it is when it consists of TOPO class names
+      flag_min_probability:
+        type: number
+        description: >-
+          lowest top-class probability at which a sample whose expected classes are not in TOPO's top 3 gets
+          status FLAG; below it the status is UNCERTAIN (default 0.46)
+      flag_probability:
+        type: number
+        description: >-
+          a top class that is not expected for the sample gives status FLAG at this probability or higher,
+          also when an expected class is in the top 3 (default 0.73)
+      metadata_column:
+        type: string
+        description: >-
+          samples.tsv column with the tumour type the prediction is compared with (default analyskod); samples
+          without a value get status NOT_CHECKED
 
 required:
   - samples
