@@ -578,7 +578,7 @@ topo_check:
   metadata_column: "analyskod"
 
 topo_input:
-  container: "docker://hydragenetics/topo:2.0.0"
+  container: "docker://hydragenetics/topo:2.1.0"
   cnv_caller: "gatk"
   dna_fusions: true
   genome: "hg19"
@@ -588,8 +588,8 @@ topo_input:
   msk_isoforms: "config/topo/isoform_overrides_at_mskcc"
 
 topo_predict:
-  container: "docker://hydragenetics/topo:2.0.0"
-  shap_permutations: 0
+  container: "docker://hydragenetics/topo:2.1.0"
+  shap_permutations: 4
 
 vardict:
   container: "docker://hydragenetics/vardict:1.8.3"

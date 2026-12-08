@@ -62,7 +62,7 @@ rule topo_predict:
         sample="{sample}_{type}",
         output_dir=lambda wildcards, output: os.path.dirname(os.path.dirname(output.json)),
         genome=config.get("topo_input", {}).get("genome", "hg19"),
-        shap_permutations=config.get("topo_predict", {}).get("shap_permutations", 0),
+        shap_permutations=config.get("topo_predict", {}).get("shap_permutations", 4),
         use_sv=lambda wildcards: len(get_topo_fusion_input(wildcards)) > 0,
     log:
         "biomarker/topo/{sample}_{type}.topo_predict.log",
