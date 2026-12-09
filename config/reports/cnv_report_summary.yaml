@@ -1,0 +1,35 @@
+- section: Biomarkers
+  name: TMB
+  file: biomarker/tmb/{sample}_{type}.TMB.txt
+  format: key_value
+  key: "TMB:"
+  decimals: 1
+  classes:
+    - {below: 10, label: Låg}
+    - {label: Hög}
+- section: Biomarkers
+  name: MSI
+  file: biomarker/msisensor_pro/{sample}_{type}
+  format: tsv
+  column: "%"
+  decimals: 1
+  unit: "%"
+  classes:
+    - {below: 2.5, label: MSS}
+    - {below: 6, label: Gråzon}
+    - {label: MSI}
+- section: QC
+  name: Täckning
+  file: qc/picard_collect_hs_metrics/{sample}_{type}.HsMetrics.txt
+  format: picard
+  column: MEDIAN_TARGET_COVERAGE
+  decimals: 0
+  unit: "x"
+- section: QC
+  name: Kontamination
+  file: qc/gatk_calculate_contamination/{sample}_{type}.contamination.table
+  format: tsv
+  column: contamination
+  scale: 100
+  decimals: 1
+  unit: "%"

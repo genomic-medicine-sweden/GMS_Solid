@@ -1407,8 +1407,10 @@ use rule cnv_html_report from reports as reports_cnv_html_report with:
         ploidy_file=lambda wildcards: f"cnv_sv/purecn/{wildcards.sample}_{wildcards.type}.csv",
         ichorcna_file=reports.get_ichorcna_file,
         extra_table_files=[t["path"] for t in config.get("cnv_html_report", {}).get("extra_tables", [])],
+        summary_files=reports.get_cnv_report_summary_files,
     params:
         extra_tables=config.get("cnv_html_report", {}).get("extra_tables", []),
+        summary=reports.cnv_report_summary,
         include_table=config.get("cnv_html_report", {}).get("show_table", True),
         include_cytobands=config.get("cnv_html_report", {}).get("cytobands", True),
         tc=get_tc,

@@ -87,6 +87,7 @@ cnvkit_scatter:
 
 cnv_html_report:
   show_table: true
+  summary_config: "config/reports/cnv_report_summary.yaml"
   cytobands: true
   default_gene_focus: true
   default_show_somatic_variants: true
