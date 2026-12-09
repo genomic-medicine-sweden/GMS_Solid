@@ -189,6 +189,46 @@
      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/fuseq_wes/fuseq_wes_transcript_black_list.txt
 
 
+ fragmentomics_fragment_length_patient_score:
+   reference_set:
+     checksum: 4f00f792f7c38afad58a90f74af559cb
+     path: GMS560/design/vessies_reference_set.txt
+     type: file
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.21.0/design/vessies_reference_set.txt
+
+
+ fragmentomics_metrics:
+   canonical_cds_bed:
+     checksum: 805167b34f2209b951b055ba74f1ad9c
+     path: GMS560/fragmentomics_measures/GMS560_canonical_exons.hg38.bed
+     type: file
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.32.0/fragmentomics_measures/GMS560_canonical_exons.hg38.bed
+
+   exon_sizes:
+     checksum: 574cd9ef055856edc6ba8e158cb5e25f
+     path: GMS560/fragmentomics_measures/UCSC_hg38_exon_sizes.tsv
+     type: file
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.32.0/fragmentomics_measures/UCSC_hg38_exon_sizes.tsv
+
+   tfbs_midpoints:
+     checksum: 3b37b9eacd4acde858bc00987d5eb38a
+     path: GMS560/fragmentomics_measures/Homo_sapiens_meta_clusters_hg38_midpoint_top5k_sorted.bed.gz
+     type: file
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.32.0/fragmentomics_measures/Homo_sapiens_meta_clusters_hg38_midpoint_top5k_sorted.bed.gz
+
+   tfbs_midpoints_tbi:
+     checksum: 5a525b7d14d04a5741ee6606ffb07c3f
+     path: GMS560/fragmentomics_measures/Homo_sapiens_meta_clusters_hg38_midpoint_top5k_sorted.bed.gz.tbi
+     type: file
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.32.0/fragmentomics_measures/Homo_sapiens_meta_clusters_hg38_midpoint_top5k_sorted.bed.gz.tbi
+
+   atac_peaks:
+     checksum: 435826e6002b4ab1ea10a2c66097097e
+     path: GMS560/fragmentomics_measures/TCGA_ATAC_peak.all.probeMap.simple.hg38.bed
+     type: file
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.32.0/fragmentomics_measures/TCGA_ATAC_peak.all.probeMap.simple.hg38.bed
+
+
  fuseq_wes:
    params:
      checksum: d2e6d449027c49e24f026261082fa5bb
