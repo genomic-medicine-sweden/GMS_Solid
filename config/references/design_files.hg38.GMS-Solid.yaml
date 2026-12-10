@@ -237,10 +237,10 @@
 
  hotspot_report:
    hotspot_mutations_all:
-     checksum: a79cfadae57314d291cadf355de8e1d7
-     path: GMS560/reports/Hotspots_combined_regions_nodups.20260304_hg38.csv
+     checksum: b4f8f02e830d4fc4fda98d59a73ab2a5
+     path: GMS560/reports/Hotspots_combined_regions_nodups.20261211_hg38.csv
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Hotspots_combined_regions_nodups.20260304_hg38.csv
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Hotspots_combined_regions_nodups.20261211_hg38.csv
 
    hotspot_mutations_BRC:
      checksum: 14f2da7e864564e2551de9ba1b34af86
@@ -248,47 +248,59 @@
      type: file
      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Mutations_Breast_20260223_hg38.csv
 
-   hotspot_mutations_CNS:
-     checksum: 22a724ed4888b0d3accde8e203c2943b
-     path: GMS560/reports/Mutations_CNS_20260708_hg38.csv
+   hotspot_mutations_BC:
+     checksum: 6e1943415f1a8ed3e644c23165d3b4f7
+     path: GMS560/reports/Mutations_BC_20261211_hg38.csv
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Mutations_CNS_20260708_hg38.csv
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Mutations_BC_20261211_hg38.csv
+
+   hotspot_mutations_PRC:
+     checksum: 9ae511238f85baf2a12c0331b3428706
+     path: GMS560/reports/Mutations_PRC_20261211_hg38.csv
+     type: file
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Mutations_PRC_20261211_hg38.csv
+
+   hotspot_mutations_CNS:
+     checksum: 745ea47234e4a4afaf0e11b34d970f86
+     path: GMS560/reports/Mutations_CNS_20261210_hg38.csv
+     type: file
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Mutations_CNS_20261210_hg38.csv
 
    hotspot_mutations_CRC:
-     checksum: a69180e17025da82672bb8c7ca1e8b60
-     path: GMS560/reports/Mutations_Colon_20260223_hg38.csv
+     checksum: 4d9aa42ed5ddfabce4cf40d881c98cec
+     path: GMS560/reports/Mutations_Colon_20261210_hg38.csv
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Mutations_Colon_20260223_hg38.csv
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Mutations_Colon_20261210_hg38.csv
 
    hotspot_mutations_ENC:
-     checksum: 9b5eaefd5128bdb287df3f984b345186
-     path: GMS560/reports/Mutations_ENC_20260302_hg38.csv
+     checksum: 0ff42ae6593374308f640d701e9dc55a
+     path: GMS560/reports/Mutations_ENC_20260609_hg38.csv
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Mutations_ENC_20260302_hg38.csv
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Mutations_ENC_20260609_hg38.csv
 
    hotspot_mutations_GIS:
-     checksum: 61d91cbee78c4a2f95c54122df88cf73
-     path: GMS560/reports/Mutations_Gist_20260304_hg38.csv
+     checksum: 92de3ccb7b416fd70f691b9848d60aea
+     path: GMS560/reports/Mutations_Gist_20261210_hg38.csv
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Mutations_Gist_20260304_hg38.csv
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Mutations_Gist_20261210_hg38.csv
 
    hotspot_mutations_GMS560:
-     checksum: fa4d831d871cb58a509ef9f81377a2a9
-     path: GMS560/reports/Mutations_GMS560_20260708_hg38.csv
+     checksum: bbb6c5b84c1e3ec169d660fa7dcfe102
+     path: GMS560/reports/Mutations_GMS560_20261211_hg38.csv
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Mutations_GMS560_20260708_hg38.csv
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Mutations_GMS560_20261211_hg38.csv
 
    hotspot_mutations_LUN:
-     checksum: 8da4eafbf64d71da39141953e436126d
-     path: GMS560/reports/Mutations_Lung_20260223_hg38.csv
+     checksum: 5900bf9000a6544ad9d2877eebc80ed5
+     path: GMS560/reports/Mutations_Lung_20261210_hg38.csv
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Mutations_Lung_20260223_hg38.csv
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Mutations_Lung_20261210_hg38.csv
 
    hotspot_mutations_MEL:
-     checksum: 1d3bbc14c3ee9114baa553f254f810a4
-     path: GMS560/reports/Mutations_Melanom_20260305_hg38.csv
+     checksum: e13ccb7a4e74a1e00a36bb304b8c578e
+     path: GMS560/reports/Mutations_Melanom_20261210_hg38.csv
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Mutations_Melanom_20260305_hg38.csv
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Mutations_Melanom_20261210_hg38.csv
 
    hotspot_mutations_PIK:
      checksum: 2e420c032de73588d1b91916cd632a47
@@ -297,10 +309,10 @@
      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Mutations_PIK_20260223_hg38.csv
 
    hotspot_mutations_TYR:
-     checksum: a96ea81e472874d17f4ebbdaa3b44e82
-     path: GMS560/reports/Mutations_MTC_20260223_hg38.csv
+     checksum: f0da3526e21035fb18f40cabcf4f2488
+     path: GMS560/reports/Mutations_MTC_20261210_hg38.csv
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Mutations_MTC_20260223_hg38.csv
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Mutations_MTC_20261210_hg38.csv
 
    hotspot_mutations_URO:
      checksum: b80dbabc45f694712b252a33b195bf9b
@@ -309,10 +321,10 @@
      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Mutations_URO_20260223_hg38.csv
 
    hotspot_mutations_VAS:
-     checksum: a098c34514fb504df6ce4774d7640bef
-     path: GMS560/reports/Mutations_VAS_20260223_hg38.csv
+     checksum: a58c28a6aa4d5ac40e9209dd9bb6746d
+     path: GMS560/reports/Mutations_VAS_20260610_hg38.csv
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/design/Mutations_VAS_20260223_hg38.csv
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Mutations_VAS_20260610_hg38.csv
 
 
  jumble_reference:
