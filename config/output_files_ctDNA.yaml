@@ -141,6 +141,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -167,6 +169,8 @@ files:
       - "GMS560"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -194,6 +198,8 @@ files:
       - "GMS560"
       - "GMSENC"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -220,7 +226,67 @@ files:
       - ""
       - "GMS560"
       - "GMSENC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSURO"
+      - "GMSCRC"
+      - "GMSGIS"
+      - "GMSLUN"
+      - "GMSMEL"
+      - "GMSTYR"
+      - "GMSVAS"
+      - "GMSPIK"
+      - "GMSCNS"
+  - name: Coverage and mutations BC
+    input: qc/hotspot_report/{sample}_{type}.BC.aa_translated.tsv
+    output: results/dna/{sample}_{type}/coverage_and_mutations/{sample}_{type}.coverage_and_mutations.BC.tsv
+    types:
+      - T
+      - N
+    analyskod:
+      - "GMSBC"
+  - name: Coverage and mutations BC additional
+    input: qc/hotspot_report/{sample}_{type}.BC.aa_translated.tsv
+    output: results/dna/{sample}_{type}/additional_files/coverage_and_mutations/{sample}_{type}.coverage_and_mutations.BC.tsv
+    types:
+      - T
+      - N
+    analyskod:
+      - ""
+      - "GMS560"
+      - "GMSENC"
+      - "GMSURO"
+      - "GMSBRC"
+      - "GMSPRC"
+      - "GMSCRC"
+      - "GMSGIS"
+      - "GMSLUN"
+      - "GMSMEL"
+      - "GMSTYR"
+      - "GMSVAS"
+      - "GMSPIK"
+      - "GMSCNS"
+  - name: Coverage and mutations PRC
+    input: qc/hotspot_report/{sample}_{type}.PRC.aa_translated.tsv
+    output: results/dna/{sample}_{type}/coverage_and_mutations/{sample}_{type}.coverage_and_mutations.PRC.tsv
+    types:
+      - T
+      - N
+    analyskod:
+      - "GMSPRC"
+  - name: Coverage and mutations PRC additional
+    input: qc/hotspot_report/{sample}_{type}.PRC.aa_translated.tsv
+    output: results/dna/{sample}_{type}/additional_files/coverage_and_mutations/{sample}_{type}.coverage_and_mutations.PRC.tsv
+    types:
+      - T
+      - N
+    analyskod:
+      - ""
+      - "GMS560"
+      - "GMSENC"
+      - "GMSURO"
+      - "GMSBRC"
+      - "GMSBC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -249,6 +315,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSGIS"
       - "GMSLUN"
       - "GMSMEL"
@@ -276,6 +344,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSLUN"
       - "GMSMEL"
@@ -303,6 +373,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSMEL"
@@ -330,6 +402,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -357,6 +431,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -384,6 +460,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -411,6 +489,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"

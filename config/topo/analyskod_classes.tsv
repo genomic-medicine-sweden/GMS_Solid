@@ -1,5 +1,7 @@
 value	topo_classes	description
 GMSBRC	PROSTATE|GYN|BREAST|PANCREATOBILIARY	BRCA test (prostate, ovarian, breast, pancreatic cancer)
+GMSBC	BREAST	Breast cancer
+GMSPRC	PROSTATE	Prostate cancer
 GMSCRC	COLORECTAL	Colorectal cancer
 GMSGIS	GIST	Gastrointestinal stromal tumour
 GMSLUN	LUNG	Non-small cell lung cancer
