@@ -52,6 +52,9 @@ jumble_reference:
   container: "docker://hydragenetics/jumble:0.5.4"
   annotation: "biomart"
 
+jumblecnv_reference:
+  container: "docker://hydragenetics/jumblecnv:0.99.0"
+
 msisensor_pro_scan:
   container: "docker://hydragenetics/msisensor_pro:1.2.0"
 

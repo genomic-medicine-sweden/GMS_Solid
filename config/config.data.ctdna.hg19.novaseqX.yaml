@@ -13,6 +13,9 @@ gatk_denoise_read_counts:
 jumble_run:
   normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/jumble/jumble_cfDNA_novaseqX_24_260928.RDS"
 
+jumble_hrd_run:
+  normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/jumble/jumblecnv_cfDNA_novaseqX_24_260928.RDS"
+
 msisensor_pro:
   PoN: "{{PROJECT_PON_DATA}}/GMS560/PoN/Msisensor_pro_reference_cfDNA_novaseqX_24_260928.list_baseline"
 

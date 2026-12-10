@@ -278,6 +278,76 @@ properties:
             type: string
             description: tsv with tumor fraction, ploidy, subclone fraction and noise for the selected ichorCNA solution
 
+  jumble_hrd_run:
+    type: object
+    description: input and output parameters for jumble_hrd_run
+    properties:
+      input:
+        type: object
+        description: list of inputs
+        properties:
+          bam:
+            type: string
+            description: deduplicated bam file
+          bai:
+            type: string
+            description: index of the bam file
+          vcf:
+            type: string
+            description: germline SNP vcf for allele ratios
+      output:
+        type: object
+        description: list of outputs
+        properties:
+          cnv_png:
+            type: string
+            description: JumbleCNV copy number plot
+          cnvkit_segments:
+            type: string
+            description: JumbleCNV segments in CNVkit layout
+          cn_variability:
+            type: string
+            description: within-arm copy-number variability, the JumbleHRD model features
+          hrd_csv:
+            type: string
+            description: JumbleHRD probability per assumed tumor DNA fraction and cancer type (Breast, Ovary, Pancreas, Prostate)
+          hrd_png:
+            type: string
+            description: JumbleHRD score curves by cancer type
+          manifest:
+            type: string
+            description: JumbleCNV versions, inputs and parameters of the run
+          qc_csv:
+            type: string
+            description: JumbleCNV QC metrics
+
+  jumble_hrd_score:
+    type: object
+    description: input and output parameters for jumble_hrd_score
+    properties:
+      input:
+        type: object
+        description: list of inputs
+        properties:
+          hrd_csv:
+            type: string
+            description: JumbleHRD csv file from jumble_hrd_run
+          purecn_csv:
+            type: string
+            description: PureCN result csv with purity and ploidy from the same fit
+          ichorcna_params:
+            type: string
+            description: ichorCNA params file with the tumor fraction and ploidy estimates
+      output:
+        type: object
+        description: list of outputs
+        properties:
+          hrd_score:
+            type: string
+            description: >-
+              JumbleHRD probability for all four cancer types for a best estimate (PureCN) and for the pathology,
+              PureCN and ichorCNA estimates, read at each method's tumor DNA fraction, with the calibrated flag
+
   jumble_gis_score:
     type: object
     description: input and output parameters for jumble_gis_score

@@ -414,6 +414,32 @@ properties:
         type: string
         description: name or path to docker/singularity container
 
+  jumble_hrd_run:
+    type: object
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container
+      extra:
+        type: string
+        description: extra parameters to jumble-run.R
+      normal_reference:
+        type: string
+        description: JumbleCNV reference panel (.RDS), rebuilt with jumble-reference.R from the jumble_run PoN count files
+
+  jumble_hrd_score:
+    type: object
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container
+
   jumble_gis_score:
     type: object
     properties:

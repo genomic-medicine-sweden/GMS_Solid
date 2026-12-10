@@ -273,6 +273,9 @@ jumble_cnvkit_call:
 jumble_run:
   container: "docker://hydragenetics/jumble:0.5.4"
 
+jumble_hrd_run:
+  container: "docker://hydragenetics/jumblecnv:0.99.0"
+
 jumble_vcf:
   dup_limit: 2.5
   het_del_limit: 1.5

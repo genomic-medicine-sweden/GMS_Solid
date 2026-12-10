@@ -763,3 +763,39 @@ files:
     types:
       - T
       - N
+  - name: JumbleHRD TC CSV
+    input: cnv_sv/jumble_hrd_run/{sample}_{type}/{sample}_{type}.jumble_hrd.csv
+    output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.jumble_hrd.csv
+    types:
+      - T
+      - N
+  - name: JumbleHRD TC PNG
+    input: cnv_sv/jumble_hrd_run/{sample}_{type}/{sample}_{type}.jumble_hrd.png
+    output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.jumble_hrd.png
+    types:
+      - T
+      - N
+  - name: JumbleHRD Score
+    input: cnv_sv/jumble_hrd_score/{sample}_{type}.pathology_purecn.jumble_hrd.txt
+    output: results/dna/{sample}_{type}/biomarker/{sample}_{type}.pathology_purecn.jumble_hrd.txt
+    types:
+      - T
+      - N
+  - name: JumbleCNV overview plot
+    input: cnv_sv/jumble_hrd_run/{sample}_{type}/{sample}_{type}.png
+    output: results/dna/{sample}_{type}/additional_files/cnv/{sample}_{type}.jumblecnv.png
+    types:
+      - T
+      - N
+  - name: JumbleCNV segments
+    input: cnv_sv/jumble_hrd_run/{sample}_{type}/{sample}_{type}.cns
+    output: results/dna/{sample}_{type}/additional_files/cnv/{sample}_{type}.jumblecnv.cns
+    types:
+      - T
+      - N
+  - name: JumbleCNV manifest
+    input: cnv_sv/jumble_hrd_run/{sample}_{type}/{sample}_{type}.manifest.tsv
+    output: results/dna/{sample}_{type}/additional_files/cnv/{sample}_{type}.jumblecnv.manifest.tsv
+    types:
+      - T
+      - N

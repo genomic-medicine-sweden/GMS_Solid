@@ -8,6 +8,7 @@ __license__ = "GPL-3"
 
 
 include: "rules/common_references.smk"
+include: "rules/jumblecnv_reference.smk"
 
 
 rule all:
