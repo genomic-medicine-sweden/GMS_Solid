@@ -195,7 +195,7 @@ jumble_run:
   container: "docker://hydragenetics/jumble:0.5.4"
   normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/jumble_novaseqX_GMS-Solid_Uppsala_8_hg38_261007.RDS"
 
-jumble_hrd_run:
+jumblecnv_run:
   normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/jumblecnv_novaseqX_GMS-Solid_Uppsala_8_hg38_261007.RDS"
 
 manta_config_t:

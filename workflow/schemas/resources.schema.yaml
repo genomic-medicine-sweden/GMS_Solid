@@ -268,9 +268,9 @@ properties:
         type: integer
         description:  number of threads to be available
 
-  jumble_hrd_run:
+  jumblecnv_hrd_score:
     type: object
-    description: resource definitions for jumble_hrd_run
+    description: resource definitions for jumblecnv_hrd_score
     properties:
       mem_mb:
         type: integer
@@ -288,9 +288,9 @@ properties:
         type: integer
         description: number of threads to be available
 
-  jumble_hrd_score:
+  jumblecnv_run:
     type: object
-    description: resource definitions for jumble_hrd_score
+    description: resource definitions for jumblecnv_run
     properties:
       mem_mb:
         type: integer

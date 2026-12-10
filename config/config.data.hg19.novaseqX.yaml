@@ -16,9 +16,6 @@ ichorcna_offtarget_run:
 jumble_run:
   normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/jumble_novaseqX_24_260925.RDS"
 
-jumble_hrd_run:
-  normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/jumblecnv_novaseqX_24_260925.RDS"
-
 msisensor_pro_filter_sites:
   PoN: "{{PROJECT_PON_DATA}}/GMS560/PoN/Msisensor_pro_reference_novaseqX_24_updated.list_baseline"
 
