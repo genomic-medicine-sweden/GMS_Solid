@@ -442,6 +442,25 @@ properties:
       container:
         type: string
         description: name or path to docker/singularity container
+      hrd_cutoff:
+        type: object
+        description: JumbleHRD probability at or above which a cancer type is HRD positive; types left out use 0.5
+        properties:
+          Breast:
+            type: number
+          Ovary:
+            type: number
+          Pancreas:
+            type: number
+          Prostate:
+            type: number
+        additionalProperties: false
+      review_margin:
+        type: number
+        description: flag for manual review when any JumbleHRD probability is within this distance of its hrd_cutoff (default 0.05)
+      dna_fraction_review_margin:
+        type: number
+        description: flag for manual review when the PureCN and ichorCNA tumor DNA fractions differ by more than this (default 0.1)
 
   jumblecnv_run:
     type: object

@@ -196,7 +196,7 @@ jumble_run:
   normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/jumble_novaseqX_GMS-Solid_Uppsala_8_hg38_261007.RDS"
 
 jumblecnv_run:
-  normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/jumblecnv_novaseqX_GMS-Solid_Uppsala_8_hg38_261007.RDS"
+  normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/jumblecnv_novaseqX_GMS-Solid_Uppsala_8_hg38_261211.RDS"
 
 manta_config_t:
   extra: "--exome --callRegions {{PROJECT_DESIGN_DATA}}/GMS560/design/GMS_Solid_target_annotated_hg38.padded.bed.gz"

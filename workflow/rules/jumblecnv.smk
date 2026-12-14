@@ -59,6 +59,9 @@ rule jumblecnv_hrd_score:
         hrd_score=temp("cnv_sv/jumblecnv_hrd_score/{sample}_{type}.{tc_method}.jumble_hrd.txt"),
     params:
         pathology_tc=lambda wildcards: get_sample(samples, wildcards).get("tumor_content"),
+        hrd_cutoff=config.get("jumblecnv_hrd_score", {}).get("hrd_cutoff", {}),
+        review_margin=config.get("jumblecnv_hrd_score", {}).get("review_margin", 0.05),
+        dna_fraction_review_margin=config.get("jumblecnv_hrd_score", {}).get("dna_fraction_review_margin", 0.1),
     log:
         "cnv_sv/jumblecnv_hrd_score/{sample}_{type}.{tc_method}.jumble_hrd.log",
     benchmark:

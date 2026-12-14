@@ -278,6 +278,15 @@ jumble_vcf:
   het_del_limit: 1.5
   hom_del_limit: 0.5
 
+jumblecnv_hrd_score:
+  hrd_cutoff:
+    Breast: 0.5
+    Ovary: 0.5
+    Pancreas: 0.5
+    Prostate: 0.5
+  review_margin: 0.05
+  dna_fraction_review_margin: 0.1
+
 jumblecnv_run:
   container: "docker://hydragenetics/jumblecnv:0.99.0"
 
