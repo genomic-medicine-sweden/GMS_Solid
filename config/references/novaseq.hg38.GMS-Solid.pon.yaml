@@ -46,6 +46,13 @@
      type: file
      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.37.0/cnv/jumble_novaseqX_GMS-Solid_Uppsala_8_hg38_261007.RDS
 
+ jumblecnv_run:
+   normal_reference:
+     checksum: 685c7bce9360248c4b232e06c6f21e6f
+     path: GMS560/PoN/jumblecnv_novaseqX_GMS-Solid_Uppsala_8_hg38_261211.RDS
+     type: file
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.40.0/cnv/jumblecnv_novaseqX_GMS-Solid_Uppsala_8_hg38_261211.RDS
+
  msisensor_pro_filter_sites:
    PoN:
      checksum: dcb428804ce33d211e0fe2e7821de832
