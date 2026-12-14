@@ -128,6 +128,8 @@ hotspot_report:
     GMS560: "DATA/Hotspots_combined.csv"
     URO: "DATA/Hotspots_combined.csv"
     BRC: "DATA/Hotspots_combined.csv"
+    BC: "DATA/Hotspots_combined.csv"
+    PRC: "DATA/Hotspots_combined.csv"
     CRC: "DATA/Hotspots_combined.csv"
     GIS: "DATA/Hotspots_combined.csv"
     LUN: "DATA/Hotspots_combined.csv"
