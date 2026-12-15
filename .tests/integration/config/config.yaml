@@ -57,6 +57,7 @@ cnvkit_batch_hrd:
 
 cnv_html_report:
   template_dir: "../../config/reports/cnv_report_template"
+  summary_config: "../../config/reports/cnv_report_summary.yaml"
 
 cnv_tsv_report:
   amp_cn_limit: 6.0
@@ -128,6 +129,8 @@ hotspot_report:
     GMS560: "DATA/Hotspots_combined.csv"
     URO: "DATA/Hotspots_combined.csv"
     BRC: "DATA/Hotspots_combined.csv"
+    BC: "DATA/Hotspots_combined.csv"
+    PRC: "DATA/Hotspots_combined.csv"
     CRC: "DATA/Hotspots_combined.csv"
     GIS: "DATA/Hotspots_combined.csv"
     LUN: "DATA/Hotspots_combined.csv"

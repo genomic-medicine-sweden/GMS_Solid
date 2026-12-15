@@ -114,6 +114,11 @@ GMS-Solid (hg38) uses its own data config instead of `config/config.data.<genome
 - `config/config.yaml`
 - `config/config.data.hg38.GMS-Solid.yaml`
 
+For GMS-Solid ctDNA samples, add the ctDNA overlay after it:
+- `config/config.data.ctdna.hg38.GMS-Solid.yaml`
+
+The panel-of-normals, background and artifact files in the GMS-Solid ctDNA config currently point to the GMS-Solid FFPE panels, and will be replaced once cfDNA panels are available.
+
 ### Specific sequencer configuration (optional)
 For specific sequencers, an additional configuration file can be added:
 - `config/config.data.<genome_build>.<sequencer>.yaml` (e.g., `config/config.data.hg19.novaseqX.yaml`)
