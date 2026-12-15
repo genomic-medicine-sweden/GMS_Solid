@@ -57,6 +57,7 @@ cnvkit_batch_hrd:
 
 cnv_html_report:
   template_dir: "../../config/reports/cnv_report_template"
+  summary_config: "../../config/reports/cnv_report_summary.yaml"
 
 cnv_tsv_report:
   amp_cn_limit: 6.0
