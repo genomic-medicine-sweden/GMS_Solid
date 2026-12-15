@@ -304,7 +304,7 @@ merge_cnv_json:
     - cnv_sv/svdb_query/{sample}_{type}.{tc_method}.svdb_query.annotate_cnv.cnv_amp_genes.vcf.gz.tbi
     - cnv_sv/svdb_query/{sample}_{type}.{tc_method}.svdb_query.annotate_cnv.cnv_loh_genes_all.vcf.gz.tbi
   unfiltered_cnv_vcfs_allowed_types:
-    - [amplification]
+    - [amplification, borderline_amplification]
     - [deletion, loh, loh_gain]
   extra_info_fields:
     - Twist_AF
