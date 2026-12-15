@@ -332,49 +332,6 @@ properties:
               JumbleHRD probability for all four cancer types for a best estimate (PureCN) and for the pathology,
               PureCN and ichorCNA estimates, read at each method's tumor DNA fraction, with the calibrated flag
 
-  jumblecnv_run:
-    type: object
-    description: input and output parameters for jumblecnv_run
-    properties:
-      input:
-        type: object
-        description: list of inputs
-        properties:
-          bam:
-            type: string
-            description: deduplicated bam file
-          bai:
-            type: string
-            description: index of the bam file
-          vcf:
-            type: string
-            description: germline SNP vcf for allele ratios
-      output:
-        type: object
-        description: list of outputs
-        properties:
-          cnv_png:
-            type: string
-            description: JumbleCNV copy number plot
-          cnvkit_segments:
-            type: string
-            description: JumbleCNV segments in CNVkit layout
-          cn_variability:
-            type: string
-            description: within-arm copy-number variability, the JumbleHRD model features
-          hrd_csv:
-            type: string
-            description: JumbleHRD probability per assumed tumor DNA fraction and cancer type (Breast, Ovary, Pancreas, Prostate)
-          hrd_png:
-            type: string
-            description: JumbleHRD score curves by cancer type
-          manifest:
-            type: string
-            description: JumbleCNV versions, inputs and parameters of the run
-          qc_csv:
-            type: string
-            description: JumbleCNV QC metrics
-
   report_fusions:
     type: object
     description: input and output parameters for report_fusions

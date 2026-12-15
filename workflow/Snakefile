@@ -1256,6 +1256,13 @@ use rule jumble_run from cnv_sv as cnv_sv_jumble_run with:
         vcf="snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.filter.germline.exclude.blacklist.vcf.gz",
 
 
+use rule jumblecnv_run from cnv_sv as cnv_sv_jumblecnv_run with:
+    input:
+        bam=get_deduplication_bam_input,
+        bai=get_deduplication_bam_input_bai,
+        vcf="snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.filter.germline.exclude.blacklist.vcf.gz",
+
+
 use rule jumble_cnvkit_call from cnv_sv as cnv_sv_jumble_cnvkit_call with:
     input:
         segment="cnv_sv/jumble_run/{sample}_{type}/{sample}_{type}.cns",
