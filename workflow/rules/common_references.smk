@@ -131,8 +131,8 @@ def get_bams(units: pandas.DataFrame, name: str) -> typing.List[str]:
     return get_files(units, name, get_reference_bam_input)
 
 
-def get_counts(units: pandas.DataFrame, name: str) -> typing.List[str]:
-    return get_files(units, name, "references/jumble_count/%s_%s.bam.counts.RDS")
+def get_counts(units: pandas.DataFrame, name: str, rule: str = "jumble_count") -> typing.List[str]:
+    return get_files(units, name, f"references/{rule}/%s_%s.bam.counts.RDS")
 
 
 def get_hdf5(units: pandas.DataFrame, name: str) -> typing.List[str]:

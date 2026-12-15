@@ -8,7 +8,7 @@ modules:
   alignment: "v0.9.0"
   annotation: "v1.5.0"
   biomarker: "v0.12.0"
-  cnv_sv: "v3.4.0"
+  cnv_sv: "v3.5.0"
   filtering: "v0.3.0"
   fusions: "v0.3.1"
   prealignment: "v2.0.0"
@@ -278,6 +278,18 @@ jumble_vcf:
   dup_limit: 2.5
   het_del_limit: 1.5
   hom_del_limit: 0.5
+
+jumblecnv_hrd_score:
+  hrd_cutoff:
+    Breast: 0.5
+    Ovary: 0.5
+    Pancreas: 0.5
+    Prostate: 0.5
+  review_margin: 0.05
+  dna_fraction_review_margin: 0.1
+
+jumblecnv_run:
+  container: "docker://hydragenetics/jumblecnv:0.99.0"
 
 hotspot_report:
   levels:

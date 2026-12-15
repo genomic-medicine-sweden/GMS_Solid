@@ -16,6 +16,7 @@ include: "rules/hotspot_report.smk"
 include: "rules/house_keeping_gene_coverage.smk"
 include: "rules/ichorcna_purity.smk"
 include: "rules/jumble_gis.smk"
+include: "rules/jumblecnv.smk"
 include: "rules/purecn_modify_vcf.smk"
 include: "rules/report_gene_fuse.smk"
 include: "rules/report_fusions.smk"
@@ -1249,6 +1250,13 @@ use rule cnvkit_call from cnv_sv as cnv_sv_cnvkit_call with:
 
 
 use rule jumble_run from cnv_sv as cnv_sv_jumble_run with:
+    input:
+        bam=get_deduplication_bam_input,
+        bai=get_deduplication_bam_input_bai,
+        vcf="snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.filter.germline.exclude.blacklist.vcf.gz",
+
+
+use rule jumblecnv_run from cnv_sv as cnv_sv_jumblecnv_run with:
     input:
         bam=get_deduplication_bam_input,
         bai=get_deduplication_bam_input_bai,

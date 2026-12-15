@@ -305,6 +305,33 @@ properties:
               Predicted GIS for a best estimate (PureCN) and for the pathology, PureCN and ichorCNA estimates, at
               ploidy 2 and at each method's tumor DNA fraction, with a manual review flag
 
+  jumblecnv_hrd_score:
+    type: object
+    description: input and output parameters for jumblecnv_hrd_score
+    properties:
+      input:
+        type: object
+        description: list of inputs
+        properties:
+          hrd_csv:
+            type: string
+            description: JumbleHRD csv file from jumblecnv_run
+          purecn_csv:
+            type: string
+            description: PureCN result csv with purity and ploidy from the same fit
+          ichorcna_params:
+            type: string
+            description: ichorCNA params file with the tumor fraction and ploidy estimates
+      output:
+        type: object
+        description: list of outputs
+        properties:
+          hrd_score:
+            type: string
+            description: >-
+              JumbleHRD probability for all four cancer types for a best estimate (PureCN) and for the pathology,
+              PureCN and ichorCNA estimates, read at each method's tumor DNA fraction, with the calibrated flag
+
   report_fusions:
     type: object
     description: input and output parameters for report_fusions
