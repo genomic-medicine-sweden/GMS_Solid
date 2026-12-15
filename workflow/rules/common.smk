@@ -181,6 +181,12 @@ def get_deduplication_bam_input_bai(wildcards):
     return get_deduplication_bam_input(wildcards) + ".bai"
 
 
+def get_fusioncatcher_fusions(wildcards):
+    """FusionCatcher always runs on GRCh38; fusions_file selects the GRCh38 list or its hg19 liftover."""
+    fusions_file = config.get("fusioncatcher", {}).get("fusions_file", "final-list_candidate-fusion-genes.hg19.txt")
+    return f"fusions/fusioncatcher/{wildcards.sample}_{wildcards.type}/{fusions_file}"
+
+
 def get_deduplication_bam_input_manta(wildcards):
     if config["deduplication"] == "umi":
         return "alignment/samtools_merge_bam_umi/{sample}_{type}.bam"

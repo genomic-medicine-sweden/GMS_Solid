@@ -635,6 +635,19 @@ properties:
       - design_intervals
       - dict
 
+  fusioncatcher:
+    type: object
+    description: parameters for fusioncatcher
+    properties:
+      fusions_file:
+        type: string
+        description: >
+          FusionCatcher output used downstream, final-list_candidate-fusion-genes.txt (GRCh38 coordinates)
+          or final-list_candidate-fusion-genes.hg19.txt (hg19 liftover); defaults to the hg19 liftover
+      genome_path:
+        type: string
+        description: path to the FusionCatcher reference data (Ensembl, GRCh38)
+
   report_fusions:
     description: gather results from different fusion callers into one report
     type: object

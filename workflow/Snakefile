@@ -1152,6 +1152,13 @@ use rule filter_report_fuseq_wes from fusions as fusions_filter_report_fuseq_wes
         gtf=config.get("filter_fuseq_wes_umi", {}).get("gtf", ""),
 
 
+use rule fusioncatcher from fusions as fusions_fusioncatcher with:
+    output:
+        fusions=temp("fusions/fusioncatcher/{sample}_{type}/final-list_candidate-fusion-genes.hg19.txt"),
+        fusions_hg38=temp("fusions/fusioncatcher/{sample}_{type}/final-list_candidate-fusion-genes.txt"),
+        fusions_summary=temp("fusions/fusioncatcher/{sample}_{type}/summary_candidate_fusions.txt"),
+
+
 use rule star_fusion from fusions as fusions_star_fusion with:
     output:
         bam=temp("fusions/star_fusion/{sample}_{type}/Aligned.out.bam"),
