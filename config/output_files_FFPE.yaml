@@ -673,7 +673,7 @@ files:
     types:
       - R
   - name: Fusioncatcher prediction TSV
-    input: fusions/fusioncatcher/{sample}_{type}/final-list_candidate-fusion-genes.hg19.txt
+    input: "{get_fusioncatcher_fusions}"
     output: results/rna/{sample}_{type}/additional_files/fusion/{sample}_{type}.fusioncatcher.fusion_predictions.txt
     types:
       - R
