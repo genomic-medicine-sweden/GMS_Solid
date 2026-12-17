@@ -3,7 +3,7 @@ resources_references: "config/resources_references.yaml"
 output: "config/output_reference_files.yaml"
 
 modules:
-  references: "v1.2.0"
+  references: "v1.3.0"
   misc: "v0.2.0"
 
 cnvkit_create_targets:
@@ -50,6 +50,13 @@ jumble_count:
 
 jumble_reference:
   container: "docker://hydragenetics/jumble:0.5.4"
+  annotation: "biomart"
+
+jumblecnv_count:
+  container: "docker://hydragenetics/jumblecnv:0.99.0"
+
+jumblecnv_reference:
+  container: "docker://hydragenetics/jumblecnv:0.99.0"
   annotation: "biomart"
 
 msisensor_pro_scan:

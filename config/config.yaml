@@ -7,13 +7,13 @@ units: "units.tsv"
 modules:
   alignment: "v0.9.0"
   annotation: "v1.5.0"
-  biomarker: "v0.11.0"
-  cnv_sv: "v3.4.0"
+  biomarker: "v0.12.0"
+  cnv_sv: "v3.5.0"
   filtering: "v0.3.0"
   fusions: "v0.3.1"
   prealignment: "v2.0.0"
   qc: "v0.7.0"
-  reports: "v2.4.4"
+  reports: "v2.6.0"
   snv_indels: "v2.1.0"
 
 output: "config/output_files_FFPE.yaml"
@@ -39,10 +39,6 @@ bcbio_variation_recall_ensemble:
   callers:
     - vardict
     - gatk_mutect2
-
-bcftools_annotate:
-  output_type: "z"
-  annotation_string: "-m DB"
 
 bwa_mem:
   container: "docker://hydragenetics/bwa_mem:0.7.17"
@@ -91,8 +87,10 @@ cnvkit_scatter:
 
 cnv_html_report:
   show_table: true
+  summary_config: "config/reports/cnv_report_summary.yaml"
   cytobands: true
   default_gene_focus: true
+  default_show_somatic_variants: true
   extra_tables:
     - name: Small CNVs and 1p19q
       description: >
@@ -281,6 +279,18 @@ jumble_vcf:
   het_del_limit: 1.5
   hom_del_limit: 0.5
 
+jumblecnv_hrd_score:
+  hrd_cutoff:
+    Breast: 0.5
+    Ovary: 0.5
+    Pancreas: 0.5
+    Prostate: 0.5
+  review_margin: 0.05
+  dna_fraction_review_margin: 0.1
+
+jumblecnv_run:
+  container: "docker://hydragenetics/jumblecnv:0.99.0"
+
 hotspot_report:
   levels:
     - [200, "ok", "yes"]
@@ -299,6 +309,7 @@ merge_af_complex_variants:
 merge_cnv_json:
   cancer_genes: "config/reports/cancer_genes.csv"
   germline_vcf: snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.filter.germline.exclude.blacklist.vcf.gz
+  somatic_vcf: snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.artifact_annotated.hotspot_annotated.background_annotated.include.exon.filter.snv_hard_filter.vcf
   unfiltered_cnv_vcfs:
     - cnv_sv/svdb_query/{sample}_{type}.{tc_method}.svdb_query.annotate_cnv.cnv_amp_genes.vcf.gz
     - cnv_sv/svdb_query/{sample}_{type}.{tc_method}.svdb_query.annotate_cnv.cnv_loh_genes_all.vcf.gz
@@ -306,7 +317,7 @@ merge_cnv_json:
     - cnv_sv/svdb_query/{sample}_{type}.{tc_method}.svdb_query.annotate_cnv.cnv_amp_genes.vcf.gz.tbi
     - cnv_sv/svdb_query/{sample}_{type}.{tc_method}.svdb_query.annotate_cnv.cnv_loh_genes_all.vcf.gz.tbi
   unfiltered_cnv_vcfs_allowed_types:
-    - [amplification]
+    - [amplification, borderline_amplification]
     - [deletion, loh, loh_gain]
   extra_info_fields:
     - Twist_AF
@@ -572,6 +583,26 @@ tmb_cnv_aware_umi:
   tmb_correction_incl_indels: 1.09
   nr_avg_germline_incl_synonymous_and_indels: 0.0
   tmb_correction_incl_synonymous_and_indels: 1.09
+
+topo_check:
+  expected_classes: "config/topo/analyskod_classes.tsv"
+  flag_min_probability: 0.46
+  flag_probability: 0.73
+  metadata_column: "analyskod"
+
+topo_input:
+  container: "docker://hydragenetics/topo:2.1.0"
+  cnv_caller: "gatk"
+  dna_fusions: true
+  genome: "hg19"
+  germline_filter: true
+  max_pop_af: 0.0001
+  min_vaf: 0.05
+  msk_isoforms: "config/topo/isoform_overrides_at_mskcc"
+
+topo_predict:
+  container: "docker://hydragenetics/topo:2.1.0"
+  shap_permutations: 4
 
 vardict:
   container: "docker://hydragenetics/vardict:1.8.3"

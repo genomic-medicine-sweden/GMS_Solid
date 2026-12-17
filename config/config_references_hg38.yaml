@@ -3,7 +3,7 @@ resources_references: "config/resources_references.yaml"
 output: "config/output_reference_files.yaml"
 
 modules:
-  references: "v1.2.0"
+  references: "v1.3.0"
   misc: "v0.2.0"
 
 cnvkit_create_targets:
@@ -51,6 +51,13 @@ jumble_count:
 
 jumble_reference:
   container: "docker://hydragenetics/jumble:0.5.4"
+  annotation: "{{PROJECT_DESIGN_DATA}}/GMS560/cnv/jumble_annotation/jumble_annotation_hg38_ensembl116.RDS"
+
+jumblecnv_count:
+  container: "docker://hydragenetics/jumblecnv:0.99.0"
+
+jumblecnv_reference:
+  container: "docker://hydragenetics/jumblecnv:0.99.0"
   annotation: "{{PROJECT_DESIGN_DATA}}/GMS560/cnv/jumble_annotation/jumble_annotation_hg38_ensembl116.RDS"
 
 msisensor_pro_scan:
