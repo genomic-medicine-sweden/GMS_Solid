@@ -249,6 +249,9 @@ gatk_mutect2_gvcf:
 gatk_mutect2_merge_stats:
   container: "docker://hydragenetics/gatk4:4.1.9.0"
 
+gatk_mutect2_tn:
+  container: "docker://hydragenetics/gatk4:4.1.9.0"
+
 gene_fuse:
   container: "docker://hydragenetics/genefuse:0.6.1"
 
