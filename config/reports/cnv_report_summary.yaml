@@ -5,8 +5,8 @@
   key: "TMB:"
   decimals: 1
   classes:
-    - {below: 10, label: Låg}
-    - {label: Hög}
+    - {below: 10, label: Low}
+    - {label: High}
 - section: Biomarkers
   name: MSI
   file: biomarker/msisensor_pro/{sample}_{type}
