@@ -1119,13 +1119,14 @@ module fusions:
 use rule * from fusions exclude all as fusions_*
 
 
-rule juli_call:
+use rule juli_call from fusions as fusions_juli_call with:
     input:
         bam=get_deduplication_bam_input,
         bai=get_deduplication_bam_input_bai,
+        target_bed=config.get("juli_call", {}).get("target_bed", "") or [],
 
 
-rule fuseq_wes:
+use rule fuseq_wes from fusions as fusions_fuseq_wes with:
     input:
         bam=get_deduplication_bam_input,
         bai=get_deduplication_bam_input_bai,
@@ -1134,9 +1135,6 @@ rule fuseq_wes:
         fusiondb=config.get("fuseq_wes", {}).get("fusiondb", ""),
         paralogdb=config.get("fuseq_wes", {}).get("paralogdb", ""),
         params=config.get("fuseq_wes", {}).get("params", ""),
-
-
-use rule fuseq_wes from fusions as fusions_fuseq_wes with:
     priority: 50
 
 
