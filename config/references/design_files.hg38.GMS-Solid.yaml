@@ -367,6 +367,13 @@
      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.39.0/design/Mutations_VAS_20260610_hg38.csv
 
 
+ juli_annotate:
+   cosmic:
+     checksum: c71960fd36a7cfe4b40bf3d16a3598ca
+     path: GMS560/juli/CosmicFusionExport_V76.GMS560_Mitelman.tsv
+     type: file
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.41.0/juli/CosmicFusionExport_V76.GMS560_Mitelman.tsv
+
  jumble_reference:
    annotation:
      checksum: 92c6f028b15154bd56e887fd91e420f0

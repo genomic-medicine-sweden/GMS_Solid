@@ -119,12 +119,6 @@
       # backup (figshare, browser download): https://figshare.com/ndownloader/files/44326154?private_link=7084cf61820c148a23d2 (checksum da293001edbcb911a8ba218c6c7a4864)
 
   juli_annotate:
-    cosmic:
-      checksum: c71960fd36a7cfe4b40bf3d16a3598ca
-      path: ref_data/juli/CosmicFusionExport_V76.GMS560_Mitelman.tsv
-      type: file
-      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/refs/tags/v0.41.0/juli/CosmicFusionExport_V76.GMS560_Mitelman.tsv
-
     pfam:
       checksum: 81cf37cce3d34adb8e0d5df1edebaaeb
       path: ref_data/juli/Pfam-A.full.human

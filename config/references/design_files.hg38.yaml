@@ -304,6 +304,13 @@
 #      type: file
 #      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.11.0/cnv/jumble_annotation/cancergenes.txt
 
+ juli_annotate:
+   cosmic:
+     checksum: c71960fd36a7cfe4b40bf3d16a3598ca
+     path: GMS560/juli/CosmicFusionExport_V76.GMS560_Mitelman.tsv
+     type: file
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.41.0/juli/CosmicFusionExport_V76.GMS560_Mitelman.tsv
+
  manta_config_t:
    extra:
      checksum: 15dc3d83cba8ffbb8e5226ae38b26da8
