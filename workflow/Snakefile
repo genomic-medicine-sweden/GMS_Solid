@@ -8,6 +8,7 @@ include: "rules/common.smk"
 include: "rules/call_small_cnv_deletions.smk"
 include: "rules/call_small_cnv_amplifications.smk"
 include: "rules/cnv_tsv_report.smk"
+include: "rules/duplex_strand_bias.smk"
 include: "rules/estimate_ctdna_fraction.smk"
 include: "rules/exon_skipping.smk"
 include: "rules/fix_vcf_ad_for_qci.smk"
@@ -15,10 +16,13 @@ include: "rules/hotspot_report.smk"
 include: "rules/house_keeping_gene_coverage.smk"
 include: "rules/ichorcna_purity.smk"
 include: "rules/jumble_gis.smk"
+include: "rules/jumblecnv.smk"
 include: "rules/purecn_modify_vcf.smk"
 include: "rules/report_gene_fuse.smk"
 include: "rules/report_fusions.smk"
 include: "rules/somalier.smk"
+include: "rules/topo.smk"
+include: "rules/uv_hotspots.smk"
 
 
 rule all:
@@ -613,6 +617,29 @@ use rule whatshap_phase from snv_indels as snv_indels_whatshap_phase with:
             "snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.artifact_annotated.hotspot_annotated.background_annotated.include.exon.filter.{tag}.phased.vcf.benchmark.tsv",
             config.get("whatshap_phase", {}).get("benchmark_repeats", 1),
         )
+    wildcard_constraints:
+        tag="(?!.*umi).*",
+
+
+use rule whatshap_phase from snv_indels as snv_indels_whatshap_phase_umi with:
+    input:
+        bam=lambda wildcards: get_deduplication_bam_input(wildcards),
+        bai=lambda wildcards: "%s.bai" % get_deduplication_bam_input(wildcards),
+        fasta=config.get("reference", {}).get("fasta", ""),
+        vcf="snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.artifact_annotated.hotspot_annotated.background_annotated.duplex_annotated.include.exon.filter.{tag}.vcf",
+    output:
+        vcf=temp(
+            "snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.artifact_annotated.hotspot_annotated.background_annotated.duplex_annotated.include.exon.filter.{tag}.phased.vcf"
+        ),
+    log:
+        "snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.artifact_annotated.hotspot_annotated.background_annotated.duplex_annotated.include.exon.filter.{tag}.phased.vcf.log",
+    benchmark:
+        repeat(
+            "snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.artifact_annotated.hotspot_annotated.background_annotated.duplex_annotated.include.exon.filter.{tag}.phased.vcf.benchmark.tsv",
+            config.get("whatshap_phase", {}).get("benchmark_repeats", 1),
+        )
+    wildcard_constraints:
+        tag=".*umi.*",
 
 
 use rule bcftools_sort from snv_indels as snv_indels_bcftools_sort with:
@@ -627,7 +654,7 @@ use rule vardict from snv_indels as snv_indels_vardict with:
         reference=config["reference"]["fasta"],
         regions="snv_indels/bed_split/design_bedfile_{chr}.bed",
     params:
-        extra=config.get("vardict", {}).get("extra", "-Q 1"),
+        extra=lambda wildcards: get_vardict_extra(wildcards),
         bed_columns=config.get("vardict", {}).get("bed_columns", "-c 1 -S 2 -E 3 -g 4"),
         allele_frequency_threshold=lambda wildcards: get_vardict_min_af(wildcards),
         sample_name="{sample}_{type}",
@@ -931,6 +958,13 @@ use rule cnvkit2scarhrd from biomarker as biomarker_cnvkit2scarhrd with:
         seg="cnv_sv/cnvkit_call_hrd/{sample}_{type}.{tc_method}.loh.cns",
 
 
+use rule msisensor_pro from biomarker as biomarker_msisensor_pro with:
+    input:
+        bam=get_deduplication_bam_input,
+        bai=get_deduplication_bam_input_bai,
+        PoN="biomarker/msisensor_pro_filter_sites/{sample}_{type}.Msisensor_pro_reference.filtered.list_baseline",
+
+
 use rule msisensor_pro_filter_sites from biomarker as biomarker_msisensor_pro_filter_sites_unfiltered with:
     output:
         PoN=temp("biomarker/msisensor_pro_filter_sites/{sample}_{type}.Msisensor_pro_reference.unfiltered.list_baseline"),
@@ -973,7 +1007,7 @@ use rule optitype from biomarker as biomarker_optitype with:
 
 use rule tmb from biomarker as biomarker_tmb_umi with:
     input:
-        vcf="snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.artifact_annotated.hotspot_annotated.background_annotated.include.exon.filter.snv_hard_filter_umi.vcf.gz",
+        vcf="snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.artifact_annotated.hotspot_annotated.background_annotated.duplex_annotated.include.exon.filter.snv_hard_filter_umi.vcf.gz",
     output:
         tmb=temp("biomarker/tmb/{sample}_{type}.umi.TMB.txt"),
     params:
@@ -1125,6 +1159,13 @@ use rule filter_report_fuseq_wes from fusions as fusions_filter_report_fuseq_wes
         gtf=config.get("filter_fuseq_wes_umi", {}).get("gtf", ""),
 
 
+use rule fusioncatcher from fusions as fusions_fusioncatcher with:
+    output:
+        fusions=temp("fusions/fusioncatcher/{sample}_{type}/final-list_candidate-fusion-genes.hg19.txt"),
+        fusions_hg38=temp("fusions/fusioncatcher/{sample}_{type}/final-list_candidate-fusion-genes.txt"),
+        fusions_summary=temp("fusions/fusioncatcher/{sample}_{type}/summary_candidate_fusions.txt"),
+
+
 use rule star_fusion from fusions as fusions_star_fusion with:
     output:
         bam=temp("fusions/star_fusion/{sample}_{type}/Aligned.out.bam"),
@@ -1223,6 +1264,13 @@ use rule cnvkit_call from cnv_sv as cnv_sv_cnvkit_call with:
 
 
 use rule jumble_run from cnv_sv as cnv_sv_jumble_run with:
+    input:
+        bam=get_deduplication_bam_input,
+        bai=get_deduplication_bam_input_bai,
+        vcf="snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.filter.germline.exclude.blacklist.vcf.gz",
+
+
+use rule jumblecnv_run from cnv_sv as cnv_sv_jumblecnv_run with:
     input:
         bam=get_deduplication_bam_input,
         bai=get_deduplication_bam_input_bai,
@@ -1381,8 +1429,10 @@ use rule cnv_html_report from reports as reports_cnv_html_report with:
         ploidy_file=lambda wildcards: f"cnv_sv/purecn/{wildcards.sample}_{wildcards.type}.csv",
         ichorcna_file=reports.get_ichorcna_file,
         extra_table_files=[t["path"] for t in config.get("cnv_html_report", {}).get("extra_tables", [])],
+        summary_files=reports.get_cnv_report_summary_files,
     params:
         extra_tables=config.get("cnv_html_report", {}).get("extra_tables", []),
+        summary=reports.cnv_report_summary,
         include_table=config.get("cnv_html_report", {}).get("show_table", True),
         include_cytobands=config.get("cnv_html_report", {}).get("cytobands", True),
         tc=get_tc,
@@ -1394,6 +1444,7 @@ use rule cnv_html_report from reports as reports_cnv_html_report with:
         default_absolute_copy_number=config.get("cnv_html_report", {}).get("default_absolute_copy_number", False),
         default_gene_focus=config.get("cnv_html_report", {}).get("default_gene_focus", False),
         default_show_all_datapoints=config.get("cnv_html_report", {}).get("default_show_all_datapoints", False),
+        default_show_somatic_variants=config.get("cnv_html_report", {}).get("default_show_somatic_variants", False),
 
 
 use rule merge_cnv_json from reports as reports_merge_cnv_json with:
@@ -1402,6 +1453,7 @@ use rule merge_cnv_json from reports as reports_merge_cnv_json with:
         fai=config.get("reference", {}).get("fai", ""),
         annotation_bed=config.get("merge_cnv_json", {}).get("annotations", []),
         germline_vcf=config.get("merge_cnv_json", {}).get("germline_vcf", []),
+        somatic_vcf=config.get("merge_cnv_json", {}).get("somatic_vcf", []),
         cnv_vcfs=config.get("merge_cnv_json", {}).get("unfiltered_cnv_vcfs", []),
         cnv_vcfs_tbi=config.get("merge_cnv_json", {}).get("unfiltered_cnv_vcfs_tbi", []),
         cytobands=config.get("merge_cnv_json", {}).get("cytobands", []),

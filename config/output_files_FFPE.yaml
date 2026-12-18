@@ -137,6 +137,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -163,6 +165,8 @@ files:
       - "GMS560"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -190,6 +194,8 @@ files:
       - "GMS560"
       - "GMSENC"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -217,7 +223,67 @@ files:
       - ""
       - "GMS560"
       - "GMSENC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSURO"
+      - "GMSCRC"
+      - "GMSGIS"
+      - "GMSLUN"
+      - "GMSMEL"
+      - "GMSTYR"
+      - "GMSVAS"
+      - "GMSPIK"
+      - "GMSCNS"
+  - name: Coverage and mutations BC
+    input: qc/hotspot_report/{sample}_{type}.BC.aa_translated.tsv
+    output: results/dna/{sample}_{type}/coverage_and_mutations/{sample}_{type}.coverage_and_mutations.BC.tsv
+    types:
+      - T
+      - N
+    analyskod:
+      - "GMSBC"
+  - name: Coverage and mutations BC additional
+    input: qc/hotspot_report/{sample}_{type}.BC.aa_translated.tsv
+    output: results/dna/{sample}_{type}/additional_files/coverage_and_mutations/{sample}_{type}.coverage_and_mutations.BC.tsv
+    types:
+      - T
+      - N
+    analyskod:
+      - ""
+      - "GMS560"
+      - "GMSENC"
+      - "GMSURO"
+      - "GMSBRC"
+      - "GMSPRC"
+      - "GMSCRC"
+      - "GMSGIS"
+      - "GMSLUN"
+      - "GMSMEL"
+      - "GMSTYR"
+      - "GMSVAS"
+      - "GMSPIK"
+      - "GMSCNS"
+  - name: Coverage and mutations PRC
+    input: qc/hotspot_report/{sample}_{type}.PRC.aa_translated.tsv
+    output: results/dna/{sample}_{type}/coverage_and_mutations/{sample}_{type}.coverage_and_mutations.PRC.tsv
+    types:
+      - T
+      - N
+    analyskod:
+      - "GMSPRC"
+  - name: Coverage and mutations PRC additional
+    input: qc/hotspot_report/{sample}_{type}.PRC.aa_translated.tsv
+    output: results/dna/{sample}_{type}/additional_files/coverage_and_mutations/{sample}_{type}.coverage_and_mutations.PRC.tsv
+    types:
+      - T
+      - N
+    analyskod:
+      - ""
+      - "GMS560"
+      - "GMSENC"
+      - "GMSURO"
+      - "GMSBRC"
+      - "GMSBC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -246,6 +312,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSGIS"
       - "GMSLUN"
       - "GMSMEL"
@@ -274,6 +342,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSLUN"
       - "GMSMEL"
@@ -302,6 +372,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSMEL"
@@ -330,6 +402,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -358,6 +432,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -385,6 +461,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -412,6 +490,8 @@ files:
       - "GMSENC"
       - "GMSURO"
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -458,6 +538,8 @@ files:
       - N
     analyskod:
       - "GMSBRC"
+      - "GMSBC"
+      - "GMSPRC"
       - "GMSCRC"
       - "GMSGIS"
       - "GMSLUN"
@@ -489,6 +571,58 @@ files:
   - name: TMB CNV-aware
     input: biomarker/tmb_cnv_aware/{sample}_{type}.TMB.txt
     output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.tmb_cnv_aware.TMB.txt
+    types:
+      - T
+      - N
+  - name: UV hotspots call
+    input: biomarker/uv_hotspots/{sample}_{type}.uv_hotspots.call.tsv
+    output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.uv_hotspots.call.tsv
+    config_key: uv_hotspots.positions
+    types:
+      - T
+      - N
+  - name: UV hotspots summary
+    input: biomarker/uv_hotspots/{sample}_{type}.uv_hotspots.summary.tsv
+    output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.uv_hotspots.summary.tsv
+    config_key: uv_hotspots.positions
+    types:
+      - T
+      - N
+  - name: UV hotspots sites
+    input: biomarker/uv_hotspots/{sample}_{type}.uv_hotspots.sites.tsv
+    output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.uv_hotspots.sites.tsv
+    config_key: uv_hotspots.positions
+    types:
+      - T
+      - N
+  - name: UV hotspots positions
+    input: biomarker/uv_hotspots/{sample}_{type}.uv_hotspots.positions.tsv
+    output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.uv_hotspots.positions.tsv
+    config_key: uv_hotspots.positions
+    types:
+      - T
+      - N
+  - name: TOPO tissue of origin
+    input: biomarker/topo/{sample}_{type}.topo.tsv
+    output: results/dna/{sample}_{type}/biomarker/{sample}_{type}.topo.tsv
+    types:
+      - T
+      - N
+  - name: TOPO report HTML
+    input: biomarker/topo/{sample}_{type}/report.html
+    output: results/dna/{sample}_{type}/biomarker/{sample}_{type}.topo_report.html
+    types:
+      - T
+      - N
+  - name: TOPO report PDF
+    input: biomarker/topo/{sample}_{type}/report.pdf
+    output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.topo_report.pdf
+    types:
+      - T
+      - N
+  - name: TOPO prediction JSON
+    input: biomarker/topo/{sample}_{type}/prediction.json
+    output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.topo_prediction.json
     types:
       - T
       - N
@@ -539,7 +673,7 @@ files:
     types:
       - R
   - name: Fusioncatcher prediction TSV
-    input: fusions/fusioncatcher/{sample}_{type}/final-list_candidate-fusion-genes.hg19.txt
+    input: "{get_fusioncatcher_fusions}"
     output: results/rna/{sample}_{type}/additional_files/fusion/{sample}_{type}.fusioncatcher.fusion_predictions.txt
     types:
       - R
@@ -663,6 +797,12 @@ files:
     types:
       - T
       - N
+  - name: Jumble overview plot
+    input: cnv_sv/jumble_run/{sample}_{type}/{sample}_{type}.png
+    output: results/dna/{sample}_{type}/additional_files/cnv/{sample}_{type}.jumble.png
+    types:
+      - T
+      - N
   - name: Germline vcf used in CNV analysis
     input: snv_indels/bcbio_variation_recall_ensemble/{sample}_{type}.ensembled.vep_annotated.filter.germline.exclude.blacklist.vcf.gz
     output: results/dna/{sample}_{type}/additional_files/cnv/{sample}_{type}.germline.vcf.gz
@@ -702,6 +842,48 @@ files:
   - name: Jumble Predicted GIS Score
     input: cnv_sv/jumble_gis_score/{sample}_{type}.pathology_purecn.predicted_gis.txt
     output: results/dna/{sample}_{type}/biomarker/{sample}_{type}.pathology_purecn.predicted_gis.txt
+    types:
+      - T
+      - N
+  - name: JumbleHRD TC CSV
+    input: cnv_sv/jumblecnv_run/{sample}_{type}/{sample}_{type}.jumble_hrd.csv
+    output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.jumble_hrd.csv
+    config_key: jumblecnv_run.normal_reference
+    types:
+      - T
+      - N
+  - name: JumbleHRD TC PNG
+    input: cnv_sv/jumblecnv_run/{sample}_{type}/{sample}_{type}.jumble_hrd.png
+    output: results/dna/{sample}_{type}/additional_files/biomarker/{sample}_{type}.jumble_hrd.png
+    config_key: jumblecnv_run.normal_reference
+    types:
+      - T
+      - N
+  - name: JumbleHRD Score
+    input: cnv_sv/jumblecnv_hrd_score/{sample}_{type}.pathology_purecn.jumble_hrd.txt
+    output: results/dna/{sample}_{type}/biomarker/{sample}_{type}.pathology_purecn.jumble_hrd.txt
+    config_key: jumblecnv_run.normal_reference
+    types:
+      - T
+      - N
+  - name: JumbleCNV overview plot
+    input: cnv_sv/jumblecnv_run/{sample}_{type}/{sample}_{type}.png
+    output: results/dna/{sample}_{type}/additional_files/cnv/{sample}_{type}.jumblecnv.png
+    config_key: jumblecnv_run.normal_reference
+    types:
+      - T
+      - N
+  - name: JumbleCNV segments
+    input: cnv_sv/jumblecnv_run/{sample}_{type}/{sample}_{type}.cns
+    output: results/dna/{sample}_{type}/additional_files/cnv/{sample}_{type}.jumblecnv.cns
+    config_key: jumblecnv_run.normal_reference
+    types:
+      - T
+      - N
+  - name: JumbleCNV manifest
+    input: cnv_sv/jumblecnv_run/{sample}_{type}/{sample}_{type}.manifest.tsv
+    output: results/dna/{sample}_{type}/additional_files/cnv/{sample}_{type}.jumblecnv.manifest.tsv
+    config_key: jumblecnv_run.normal_reference
     types:
       - T
       - N

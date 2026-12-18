@@ -206,6 +206,25 @@ use rule jumble_count from references as references_jumble_count with:
 
 
 ####################################################
+#              jumblecnv pon input override
+####################################################
+# Use the final deduplicated bam created by the pipeline (see get_reference_bam_input)
+use rule jumblecnv_reference from references as references_jumblecnv_reference with:
+    input:
+        count_files=lambda wildcards: get_counts(units, "jumblecnv_pon", rule="jumblecnv_count"),
+    output:
+        PoN=temp(
+            "references/jumblecnv_reference/%s.reference.RDS" % config.get("reference", {}).get("design_bed", "").split("/")[-1]
+        ),
+
+
+use rule jumblecnv_count from references as references_jumblecnv_count with:
+    input:
+        bam=lambda wildcards: get_reference_bam_input(wildcards.sample, wildcards.type),
+        bai=lambda wildcards: get_reference_bam_input(wildcards.sample, wildcards.type) + ".bai",
+
+
+####################################################
 #              ichorCNA offtarget pon input override
 ####################################################
 # Use the final deduplicated bam created by the pipeline (see get_reference_bam_input)
