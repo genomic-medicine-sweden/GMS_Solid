@@ -90,7 +90,7 @@ cnv_html_report:
   summary_config: "config/reports/cnv_report_summary.yaml"
   cytobands: true
   default_gene_focus: true
-  default_show_somatic_variants: true
+  default_show_somatic_variants: false
   extra_tables:
     - name: Small CNVs and 1p19q
       description: >
