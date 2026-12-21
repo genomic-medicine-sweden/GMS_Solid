@@ -107,6 +107,9 @@ Fusion calling for ctDNA is performed by **[JuLI](https://github.com/sgilab/JuLI
 2.  **Annotation**: Annotate fusions called by JuLI.
 3.  **Filtering**: Filter fusions using the in-house script `filter_juli.py`.
 
+### Fusions with any partner
+Besides fusions with a COSMIC annotation, `juli_filter` also keeps in-frame fusions of a driver gene with any 5' partner, when the break in the 3' driver gene is in one of the introns listed in `juli_filter: any_partner_introns` (set per design in the `config.data.*.yaml` files). Only introns covered by probes in the design are listed, e.g. ALK intron 19 and BRAF introns 7-10, where the kinase domain is retained. The intron numbers follow the transcript JuLI annotates (the longest RefSeq transcript), which can differ between hg19 and hg38. Known artefact breakpoints in `juli_filter: any_partner_skip_regions` are not kept this way.
+
 ### Result file
 
 * `results/dna/{sample}_{type}/fusion/{sample}_{type}.juli.filtered.fusions.txt`
