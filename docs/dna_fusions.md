@@ -123,6 +123,8 @@ JuLI can be restricted to the regions in a bed file by setting `juli_call: targe
 ### Result files
 
 * `results/dna/{sample}_{type}/fusion/{sample}_{type}.juli.filtered.fusions.txt`
-* `results/dna/{sample}_{type}/additional_files/fusion/{sample}_{type}.juli.fusions.txt` (unfiltered)
+* `results/dna/{sample}_{type}/additional_files/fusion/{sample}_{type}.juli.fusions.txt` (unfiltered, only for analyskod GMS560 or no analyskod)
+
+The filtered JuLI and FuSeq_WES results are created for all DNA samples and are shown in both the GMS560 and the prio report.
 
 <br />
