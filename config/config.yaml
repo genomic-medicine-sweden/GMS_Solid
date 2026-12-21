@@ -10,7 +10,7 @@ modules:
   biomarker: "v0.12.0"
   cnv_sv: "v3.5.0"
   filtering: "v0.3.0"
-  fusions: "v0.3.1"
+  fusions: "v0.4.0"
   prealignment: "v2.0.0"
   qc: "v0.7.0"
   reports: "v2.6.1"
@@ -267,6 +267,12 @@ juli_annotate:
 
 juli_call:
   container: "docker://hydragenetics/juli:0.1.6.2"
+
+juli_filter:
+  cosmic_filter: true  # keep only calls with a COSMIC annotation
+  discordant_limit: 0
+  split_reads_limit: 0
+  total_support_limit: 0
 
 jumble_cnvkit_call:
   container: "docker://hydragenetics/cnvkit:0.9.9"

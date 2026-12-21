@@ -102,13 +102,27 @@ The output from FuSeq_WES is filtered and then reported into a fusion report usi
 
 
 ## Fusions calling using JuLI
-Fusion calling for ctDNA is performed by **[JuLI](https://github.com/sgilab/JuLI)**. The process involves:
-1.  **Calling**: Call fusions in DNA data.
-2.  **Annotation**: Annotate fusions called by JuLI.
-3.  **Filtering**: Filter fusions using the in-house script `filter_juli.py`.
+Fusion calling in DNA is also performed by **[JuLI](https://github.com/sgilab/JuLI)**, on the deduplicated bam file. The process involves:
+1.  **Calling**: Call fusions in DNA data, genome-wide by default.
+2.  **Annotation**: Annotate fusions called by JuLI with genes, frame and the COSMIC fusion export (`juli_annotate: cosmic`). A fusion only gets a COSMIC annotation if both genes are found together in the same COSMIC fusion.
+3.  **Filtering**: Filter fusions using the in-house script `filter_juli.py`, which by default only keeps fusions with a COSMIC annotation.
 
-### Result file
+### Target bed (optional)
+JuLI can be restricted to the regions in a bed file by setting `juli_call: target_bed` to `fusions/juli_target_bed/juli_target_bed.bed`. The bed file is then created by the rule `juli_target_bed` from all genes in the COSMIC fusion export (from `juli_annotate: cosmic`) with 10 kb padding, using the refGene file of `juli_call`. Both breakpoints of a fusion must be inside the bed regions to be called, but since the filtering requires both genes to be found together in the COSMIC fusion export, no reported fusions are lost. This makes JuLI considerably faster, but the unfiltered result file then only contains fusions within the bed regions.
+
+### Configuration
+**Software settings**
+
+| **Options** | **Value** | **Description** |
+|-------------|-|-|
+| cosmic_filter | true | Only keep fusions with a COSMIC annotation |
+| discordant_limit | 0 | Minimal number of discordant read pairs |
+| split_reads_limit | 0 | Minimal number of split reads |
+| total_support_limit | 0 | Minimal total number of supporting reads |
+
+### Result files
 
 * `results/dna/{sample}_{type}/fusion/{sample}_{type}.juli.filtered.fusions.txt`
+* `results/dna/{sample}_{type}/additional_files/fusion/{sample}_{type}.juli.fusions.txt` (unfiltered)
 
 <br />
