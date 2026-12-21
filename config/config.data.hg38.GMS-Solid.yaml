@@ -194,6 +194,26 @@ juli_call:
   gap_file: "{{PROJECT_REF_DATA}}/ref_data/juli/gap_hg38.txt"
   ref_genes: "{{PROJECT_REF_DATA}}/ref_data/juli/refGene_hg38.txt"
 
+juli_filter:
+  # Also keep in-frame fusions without a COSMIC annotation when the 3' gene is listed and its break is in one of
+  # the listed introns (all covered by probes in the design). Intron numbers follow the transcript JuLI annotates.
+  any_partner_introns:
+    ALK: [19]
+    BRAF: [7, 8, 9, 10]
+    ERG: [3]
+    ETV4: [5, 6]
+    ETV5: [6]
+    MET: [13, 14]  # NM_000245
+    NTRK1: [9, 10, 11, 12]
+    NTRK2: [11]  # NM_001369532
+    NUTM1: [1, 2]
+    RAF1: [7, 8, 9]
+    RET: [10, 11]
+    ROS1: [31, 32, 33, 34, 35]
+    TFE3: [4, 5]
+  any_partner_skip_regions:  # recurrent artefact breakpoint in ERG intron 3
+    - "chr21:38508024-38508044"
+
 jumble_run:
   container: "docker://hydragenetics/jumble:0.5.4"
   normal_reference: "{{PROJECT_PON_DATA}}/GMS560/PoN/jumble_novaseqX_GMS-Solid_Uppsala_8_hg38_261007.RDS"

@@ -180,6 +180,23 @@ juli_call:
   gap_file: "{{PROJECT_REF_DATA}}/ref_data/juli/gap_hg19.txt"
   ref_genes: "{{PROJECT_REF_DATA}}/ref_data/juli/refGene_hg19.txt"
 
+juli_filter:
+  # Also keep in-frame fusions without a COSMIC annotation when the 3' gene is listed and its break is in one of
+  # the listed introns (all covered by probes in the design). Intron numbers follow the transcript JuLI annotates.
+  any_partner_introns:
+    ALK: [19]
+    BRAF: [7, 8, 9, 10]
+    ETV4: [5, 6]
+    ETV5: [6]
+    MET: [12, 13]  # NM_001324402, = NM_000245 introns 13-14
+    NTRK1: [9, 10, 11, 12]
+    NTRK2: [12]  # NM_006180
+    NUTM1: [1, 2]
+    RAF1: [7, 8, 9]
+    RET: [10, 11]
+    ROS1: [31, 32, 33, 34, 35]
+    TFE3: [4, 5]
+
 jumble_run:
   normal_reference: "{{PROJECT_DESIGN_DATA}}/GMS560/PoN/jumble_combined_62_260925.RDS"
 

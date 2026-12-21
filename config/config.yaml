@@ -10,7 +10,7 @@ modules:
   biomarker: "v0.12.0"
   cnv_sv: "v3.5.0"
   filtering: "v0.3.0"
-  fusions: "v0.3.1"
+  fusions: "58e875fb76892daa274d7c29136cbb250e8b52c6"  # hydra-genetics/fusions PR #82, replace with the release tag
   prealignment: "v2.0.0"
   qc: "v0.7.0"
   reports: "v2.6.1"
