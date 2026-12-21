@@ -683,9 +683,6 @@ files:
     types:
       - T
       - N
-    analyskod:
-      - ""
-      - "GMS560"
   - name: fuseq WES unfiltered
     input: fusions/fuseq_wes/{sample}_{type}/FuSeq_WES_FusionFinal.txt
     output: results/dna/{sample}_{type}/additional_files/fusion/{sample}_{type}.fuseq_wes.unfiltered.results.csv
@@ -701,9 +698,6 @@ files:
     types:
       - T
       - N
-    analyskod:
-      - ""
-      - "GMS560"
   - name: JuLI unfiltered fusions
     input: fusions/juli_call/{sample}_{type}.annotated.txt
     output: results/dna/{sample}_{type}/additional_files/fusion/{sample}_{type}.juli.fusions.txt
