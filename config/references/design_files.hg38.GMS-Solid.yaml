@@ -157,10 +157,10 @@
      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/fuseq_wes/false_positive_fusion_pairs.txt
 
    gene_white_list:
-     checksum: d762e65cc9d9d01d022db7de7c31cc68
-     path: GMS560/fuseq_wes/fuseq_wes_gene_white_list.txt
+     checksum: eb0b95aeab3c307a0659ac14b6be3295
+     path: GMS560/fuseq_wes/fuseq_wes_gene_white_list_261222.txt
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/fuseq_wes/fuseq_wes_gene_white_list.txt
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.43.0/fuseq_wes/fuseq_wes_gene_white_list_261222.txt
 
    transcript_black_list:
      checksum: 586ad13ce609fdf5390d299cbbaae183
@@ -177,10 +177,10 @@
      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/fuseq_wes/false_positive_fusion_pairs.txt
 
    gene_white_list:
-     checksum: d762e65cc9d9d01d022db7de7c31cc68
-     path: GMS560/fuseq_wes/fuseq_wes_gene_white_list.txt
+     checksum: eb0b95aeab3c307a0659ac14b6be3295
+     path: GMS560/fuseq_wes/fuseq_wes_gene_white_list_261222.txt
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/fuseq_wes/fuseq_wes_gene_white_list.txt
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.43.0/fuseq_wes/fuseq_wes_gene_white_list_261222.txt
 
    transcript_black_list:
      checksum: 586ad13ce609fdf5390d299cbbaae183

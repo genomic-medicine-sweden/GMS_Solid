@@ -87,7 +87,7 @@ The following reference files, panel of normals and design files are needed to r
 | | <div id="fuseq_wes_fusion_db">fusion database</div> | `Mitelman_fusiondb.RData` |
 |_ _| <div id="fuseq_wes_paralog_db">paralog database</div> | `ensmbl_paralogs_grch37.RData` |
 | <div id="filter_report_fuseq_wes">filter_report_fuseq_wes</div> | transcript annotation | `hg19.refGene.gtf` |
-| | <div id="fuseq_wes_white_list">gene white list</div> | `fuseq_wes_gene_white_list.txt` |
+| | <div id="fuseq_wes_white_list">gene white list</div> | `fuseq_wes_gene_white_list_261222.txt` |
 | | <div id="gene_fusion_black_list">fusion gene pair black list</div> | `false_positive_fusion_pairs.txt` |
 |_ _| <div id="fuseq_wes_transcript_black_list">transcript black list</div> | `fuseq_wes_transcript_black_list.txt` |
 | <div id="hotspot_file">hotspot_annotation</div> | hotspots | `Hotspots_combined_regions_nodups.csv` |
