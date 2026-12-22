@@ -164,6 +164,7 @@ juli_annotate:
 juli_call:
   gap_file: "{{PROJECT_REF_DATA}}/ref_data/juli/gap_hg38.txt"
   ref_genes: "{{PROJECT_REF_DATA}}/ref_data/juli/refGene_hg38.txt"
+  target_bed: "{{PROJECT_DESIGN_DATA}}/GMS560/juli/juli_negative_bed_GMS560_hg38_261222.bed"
 
 # jumble_run:
 #   normal_reference: "{{PROJECT_DESIGN_DATA}}/GMS560/PoN/jumble.combined.filtered.50.PoN.hg19.RDS"
