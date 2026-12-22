@@ -20,10 +20,10 @@
      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.10.1/cnv/cnv_loh_genes_240618.bed
  
    cnv_loh_genes_validated: 
-     path: GMS560/cnv/cnv_loh_uppsala_genes.bed
-     checksum: 2f72bf8e05124335ffc2adf860cd13c8
+     path: GMS560/cnv/cnv_loh_genes_validated_261222.bed
+     checksum: d69700b2607751d7caddfc0f6aac933e
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.1.1/cnv/cnv_loh_uppsala_genes.bed
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.42.0/cnv/cnv_loh_genes_validated_261222.bed
 
  bcftools_filter_include_region:
    exon: 

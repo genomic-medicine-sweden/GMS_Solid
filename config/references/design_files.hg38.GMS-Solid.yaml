@@ -45,10 +45,10 @@
      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/cnv/cnv_amp_genes_hg38_240307.bed
 
    cnv_loh_genes_validated:
-     checksum: 88026108ccf28766e12385a356fffd21
-     path: GMS560/cnv/cnv_loh_uppsala_genes_hg38.bed
+     checksum: 5f241adcca5074199ab3c28a157042a7
+     path: GMS560/cnv/cnv_loh_genes_validated_261222_hg38.bed
      type: file
-     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/cnv/cnv_loh_uppsala_genes_hg38.bed
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.42.0/cnv/cnv_loh_genes_validated_261222_hg38.bed
 
    cnv_loh_genes_all:
      checksum: 3910d8e8cd43fb9bc6cc30366e3f7f2f
