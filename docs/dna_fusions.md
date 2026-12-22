@@ -98,7 +98,7 @@ The output from FuSeq_WES is filtered and then reported into a fusion report usi
 
 ### Result file
 
-* `results/dna/{sample}_{type}/fusion/{sample}_{type}.fuseq_wes_report.tsv`
+* `results/dna/{sample}_{type}/fusion/{sample}_{type}.fuseq_wes.report.csv`
 
 
 ## Fusions calling using JuLI
