@@ -210,7 +210,7 @@ fragmentomics_metrics:
   container: "docker://hydragenetics/fragmentomics_metrics:020426"
 
 fuseq_wes:
-  container: "docker://hydragenetics/fuseq_wes:1.0.2"
+  container: "docker://hydragenetics/fuseq_wes:1.0.3"
 
 fusioncatcher:
   container: "docker://hydragenetics/fusioncatcher:1.33"
