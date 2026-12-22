@@ -46,11 +46,8 @@ arriba_draw_fusion:
 
 annotate_cnv:
   cnv_amp_genes: "{{PROJECT_DESIGN_DATA}}/GMS560/cnv/cnv_amp_genes_240307.bed"
-  cnv_loh_genes_validated: "{{PROJECT_DESIGN_DATA}}/GMS560/cnv/cnv_loh_uppsala_genes.bed"
+  cnv_loh_genes_validated: "{{PROJECT_DESIGN_DATA}}/GMS560/cnv/cnv_loh_genes_validated_261222.bed"
   cnv_loh_genes_all: "{{PROJECT_DESIGN_DATA}}/GMS560/cnv/cnv_loh_genes_240618.bed"
-
-bcftools_annotate:
-  annotation_db: "{{PROJECT_REF_DATA}}/ref_data/GNOMAD/small_exac_common_3.hg19.vcf.gz"
 
 bcftools_filter_include_region:
   exon: "{{PROJECT_DESIGN_DATA}}/GMS560/design/pool1_pool2.sort.merged.padded20.cnv200.hg19.split_fusion_genes.MUC6_31_rm.exon_only.reannotated.230222.bed"
@@ -99,13 +96,13 @@ exon_skipping:
 
 filter_fuseq_wes:
   gene_fusion_black_list: "{{PROJECT_DESIGN_DATA}}/GMS560/fuseq_wes/false_positive_fusion_pairs.txt"
-  gene_white_list: "{{PROJECT_DESIGN_DATA}}/GMS560/fuseq_wes/fuseq_wes_gene_white_list.txt"
+  gene_white_list: "{{PROJECT_DESIGN_DATA}}/GMS560/fuseq_wes/fuseq_wes_gene_white_list_261222.txt"
   transcript_black_list: "{{PROJECT_DESIGN_DATA}}/GMS560/fuseq_wes/fuseq_wes_transcript_black_list.txt"
   gtf: "{{PROJECT_REF_DATA}}/ref_data/refGene/hg19.refGene.gtf"
 
 filter_fuseq_wes_umi:
   gene_fusion_black_list: "{{PROJECT_DESIGN_DATA}}/GMS560/fuseq_wes/false_positive_fusion_pairs.txt"
-  gene_white_list: "{{PROJECT_DESIGN_DATA}}/GMS560/fuseq_wes/fuseq_wes_gene_white_list.txt"
+  gene_white_list: "{{PROJECT_DESIGN_DATA}}/GMS560/fuseq_wes/fuseq_wes_gene_white_list_261222.txt"
   transcript_black_list: "{{PROJECT_DESIGN_DATA}}/GMS560/fuseq_wes/fuseq_wes_transcript_black_list.txt"
   gtf: "{{PROJECT_REF_DATA}}/ref_data/refGene/hg19.refGene.gtf"
 
@@ -118,6 +115,7 @@ fuseq_wes:
 
 fusioncatcher:
   genome_path: "{{PROJECT_REF_DATA}}/ref_data/fusioncatcher/human_v102/"
+  fusions_file: "final-list_candidate-fusion-genes.hg19.txt"
 
 gatk_collect_allelic_counts:
   SNP_interval: "{{PROJECT_DESIGN_DATA}}/GMS560/cnv/gnomad_SNP_0.001_target.annotated.interval_list"
@@ -135,22 +133,24 @@ gene_fuse:
 
 hotspot_annotation:
   chr_translation_file: "config/reports/hotspot_report.chr.translation.hg19"
-  hotspots: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Hotspots_combined_regions_nodups.20260708.csv"
+  hotspots: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Hotspots_combined_regions_nodups.20261211.csv"
 
 hotspot_report:
   report_config: "config/reports/hotspot_report_vep105.yaml"
   chr_translation_file: "config/reports/hotspot_report.chr.translation.hg19"
   hotspot_mutations:
-    all: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Hotspots_combined_regions_nodups.20260708.csv"
-    CNS: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_CNS_20260708.csv"
+    all: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Hotspots_combined_regions_nodups.20261211.csv"
+    CNS: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_CNS_20261210.csv"
     ENC: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_ENC_20260609.csv"
-    GMS560: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_GMS560_20260708.csv"
+    GMS560: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_GMS560_20261211.csv"
     URO: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_URO_20260223.csv"
     CRC: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_Colon_20260504.csv"
     BRC: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_Breast_20260223.csv"
+    BC: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_BC_20261211.csv"
+    PRC: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_PRC_20261211.csv"
     GIS: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_Gist_20260304.csv"
     LUN: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_Lung_20260223.csv"
-    MEL: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_Melanom_20260305.csv"
+    MEL: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_Melanom_20261210.csv"
     TYR: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_MTC_20260223.csv"
     PIK: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_PIK_20260223.csv"
     VAS: "{{PROJECT_DESIGN_DATA}}/GMS560/reports/Mutations_VAS_20260610.csv"
@@ -171,7 +171,7 @@ ichorcna_offtarget_run:
   normal_panel: "{{PROJECT_PON_DATA}}/GMS560/PoN/ichorcna_offtarget_novaseqX_24.rds"
 
 juli_annotate:
-  cosmic: "{{PROJECT_REF_DATA}}/ref_data/juli/CosmicFusionExport_V76.tsv"
+  cosmic: "{{PROJECT_DESIGN_DATA}}/GMS560/juli/CosmicFusionExport_V76.GMS560_Mitelman.tsv"
   pfam: "{{PROJECT_REF_DATA}}/ref_data/juli/Pfam-A.full.human"
   ref_genes: "{{PROJECT_REF_DATA}}/ref_data/juli/refGene_hg19.txt"
   uniprot: "{{PROJECT_REF_DATA}}/ref_data/juli/HGNC_GeneName_UniProtID_160524.txt"
@@ -179,6 +179,7 @@ juli_annotate:
 juli_call:
   gap_file: "{{PROJECT_REF_DATA}}/ref_data/juli/gap_hg19.txt"
   ref_genes: "{{PROJECT_REF_DATA}}/ref_data/juli/refGene_hg19.txt"
+  target_bed: "{{PROJECT_DESIGN_DATA}}/GMS560/juli/juli_negative_bed_GMS560_hg19_261222.bed"
 
 jumble_run:
   normal_reference: "{{PROJECT_DESIGN_DATA}}/GMS560/PoN/jumble_combined_62_260925.RDS"

@@ -90,25 +90,46 @@ The output from FuSeq_WES is filtered and then reported into a fusion report usi
 | **Options** | **Value** | **Description** |
 |-------------|-|-|
 | filter_on_fusiondb | True | Only keep fusions found in the fusion database |
-| gene_white_list | [`fuseq_wes_gene_white_list.txt`](references.md#fuseq_wes_white_list) | Only keep fusions with at least one gene in the gene white list |
+| gene_white_list | [`fuseq_wes_gene_white_list_261222.txt`](references.md#fuseq_wes_white_list) | Only keep fusions with at least one gene in the gene white list |
 | gene_fusion_black_list | [`false_positive_fusion_pairs.txt`](references.md#gene_fusion_black_list) | Remove fusions pairs in fusion pair gene black list |
 | gtf | [`hg19.refGene.gtf`](references.md#filter_report_fuseq_wes) | Transcript annotation |
 | min_support | 30 | Minimal total number of supporting reads |
 | transcript_black_list | [`fuseq_wes_transcript_black_list.txt`](references.md#fuseq_wes_transcript_black_list) | Transcripts that should not be used in annotation |
 
-### Result file
+### Result files
 
-* `results/dna/{sample}_{type}/fusion/{sample}_{type}.fuseq_wes_report.tsv`
+* `results/dna/{sample}_{type}/fusion/{sample}_{type}.fuseq_wes.report.csv`
+* `results/dna/{sample}_{type}/additional_files/fusion/{sample}_{type}.fuseq_wes.unfiltered.results.csv` (unfiltered, only for analyskod GMS560 or no analyskod)
 
 
 ## Fusions calling using JuLI
-Fusion calling for ctDNA is performed by **[JuLI](https://github.com/sgilab/JuLI)**. The process involves:
-1.  **Calling**: Call fusions in DNA data.
-2.  **Annotation**: Annotate fusions called by JuLI.
-3.  **Filtering**: Filter fusions using the in-house script `filter_juli.py`.
+Fusion calling in DNA is also performed by **[JuLI](https://github.com/sgilab/JuLI)**, on the deduplicated bam file. The process involves:
+1.  **Calling**: Call fusions in DNA data, restricted to the regions in a target bed (see below).
+2.  **Annotation**: Annotate fusions called by JuLI with genes, frame and the COSMIC fusion export (`juli_annotate: cosmic`). A fusion only gets a COSMIC annotation if both genes are found together in the same COSMIC fusion.
+3.  **Filtering**: Filter fusions using the in-house script `filter_juli.py`, which by default only keeps fusions with a COSMIC annotation.
 
-### Result file
+### Target bed
+JuLI only looks for breakpoints in the regions of `juli_call: target_bed`, and both breakpoints of a fusion must be inside these regions to be called. Without a target bed JuLI runs genome-wide.
+
+By default the data configs use a negative target bed (`juli_negative_bed_*.bed`, one per genome and design) that covers all genes (+-1 kb), minus the on-target regions of genes that are not fusion drivers. Driver genes (genes in the COSMIC fusion export plus 57 core genes) are kept whole with 10 kb padding, so a driver gene can still be called with any partner gene. JuLI only reports breakpoints inside genes, and most candidate breakpoints are in on-target regions of non-driver genes, so this makes JuLI about 2.5-3 times faster. The unfiltered result file then only contains fusions within the bed regions. The bed files are built with `juli/build_juli_negative_bed.py` in [Twist_Solid_pipeline_files](https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/tree/main/juli).
+
+JuLI can instead be restricted to the genes in the COSMIC fusion export by setting `juli_call: target_bed` to `fusions/juli_target_bed/juli_target_bed.bed`. The bed file is then created by the rule `juli_target_bed` from all genes in the COSMIC fusion export (from `juli_annotate: cosmic`) with 10 kb padding, using the refGene file of `juli_call`. Both breakpoints of a fusion must be inside the bed regions to be called, but since the filtering requires both genes to be found together in the COSMIC fusion export, no reported fusions are lost. This makes JuLI considerably faster, but the unfiltered result file then only contains fusions within the bed regions.
+
+### Configuration
+**Software settings**
+
+| **Options** | **Value** | **Description** |
+|-------------|-|-|
+| cosmic_filter | true | Only keep fusions with a COSMIC annotation |
+| discordant_limit | 0 | Minimal number of discordant read pairs |
+| split_reads_limit | 0 | Minimal number of split reads |
+| total_support_limit | 0 | Minimal total number of supporting reads |
+
+### Result files
 
 * `results/dna/{sample}_{type}/fusion/{sample}_{type}.juli.filtered.fusions.txt`
+* `results/dna/{sample}_{type}/additional_files/fusion/{sample}_{type}.juli.fusions.txt` (unfiltered, only for analyskod GMS560 or no analyskod)
+
+The filtered JuLI and FuSeq_WES results are created for all DNA samples and are shown in both the GMS560 and the prio report.
 
 <br />

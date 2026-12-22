@@ -144,12 +144,6 @@
       url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.35.1/cnv/ichorcna_offtarget_novaseqX_GMS-Solid_Uppsala_8_hg38.rds
 
   juli_annotate:
-    cosmic:
-      checksum: b61743a8cd0d0c3513492c717fcfa51a
-      path: ref_data/juli/CosmicFusionExport_V76.tsv
-      type: file
-      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/refs/tags/v0.13.0/juli/CosmicFusionExport_V76.tsv
-
     pfam:
       checksum: 81cf37cce3d34adb8e0d5df1edebaaeb
       path: ref_data/juli/Pfam-A.full.human

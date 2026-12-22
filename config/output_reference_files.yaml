@@ -9,6 +9,11 @@ files:
     output: result/jumble.{design}.PoN.RDS
     types:
       - N
+  - name: jumblecnv_pon
+    input: references/jumblecnv_reference/{design}.reference.RDS
+    output: result/jumblecnv.{design}.PoN.RDS
+    types:
+      - N
   - name: gatk_pon
     input: references/create_read_count_panel_of_normals/gatk_cnv_panel_of_normal.hdf5
     output: result/pon/gatk_cnv_panel_of_normal.hdf5
