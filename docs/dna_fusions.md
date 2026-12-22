@@ -96,9 +96,10 @@ The output from FuSeq_WES is filtered and then reported into a fusion report usi
 | min_support | 30 | Minimal total number of supporting reads |
 | transcript_black_list | [`fuseq_wes_transcript_black_list.txt`](references.md#fuseq_wes_transcript_black_list) | Transcripts that should not be used in annotation |
 
-### Result file
+### Result files
 
-* `results/dna/{sample}_{type}/fusion/{sample}_{type}.fuseq_wes_report.tsv`
+* `results/dna/{sample}_{type}/fusion/{sample}_{type}.fuseq_wes.report.csv`
+* `results/dna/{sample}_{type}/additional_files/fusion/{sample}_{type}.fuseq_wes.unfiltered.results.csv` (unfiltered, only for analyskod GMS560 or no analyskod)
 
 
 ## Fusions calling using JuLI
