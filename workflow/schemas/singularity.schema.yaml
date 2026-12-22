@@ -206,6 +206,17 @@ properties:
       required:
         - container
 
+  gatk_mutect2_tn:
+    type: object
+    properties:
+      container:
+        type: string
+        description: name or path to a default docker/singularity container
+        pattern: >-
+            hydragenetics/gatk4:4\.1\.9\.0$|hydragenetics__gatk4_4\.1\.9\.0\.sif$
+    required:
+      - container
+
   gatk_model_segments:
     type: object
     properties:
@@ -454,6 +465,7 @@ required:
   - gatk_denoise_read_counts
   - gatk_mutect2
   - gatk_mutect2_gvcf
+  - gatk_mutect2_tn
   - gatk_model_segments
   - manta_config_t
   - manta_run_workflow_t
