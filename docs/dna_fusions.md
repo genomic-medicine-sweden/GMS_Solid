@@ -90,7 +90,7 @@ The output from FuSeq_WES is filtered and then reported into a fusion report usi
 | **Options** | **Value** | **Description** |
 |-------------|-|-|
 | filter_on_fusiondb | True | Only keep fusions found in the fusion database |
-| gene_white_list | [`fuseq_wes_gene_white_list.txt`](references.md#fuseq_wes_white_list) | Only keep fusions with at least one gene in the gene white list |
+| gene_white_list | [`fuseq_wes_gene_white_list_261222.txt`](references.md#fuseq_wes_white_list) | Only keep fusions with at least one gene in the gene white list |
 | gene_fusion_black_list | [`false_positive_fusion_pairs.txt`](references.md#gene_fusion_black_list) | Remove fusions pairs in fusion pair gene black list |
 | gtf | [`hg19.refGene.gtf`](references.md#filter_report_fuseq_wes) | Transcript annotation |
 | min_support | 30 | Minimal total number of supporting reads |
