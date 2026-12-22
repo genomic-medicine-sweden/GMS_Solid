@@ -276,6 +276,13 @@
      type: file
      url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.41.0/juli/CosmicFusionExport_V76.GMS560_Mitelman.tsv
 
+ juli_call:
+   target_bed:
+     checksum: 032c0e74864bb5fe38da94f03118a555
+     path: GMS560/juli/juli_negative_bed_GMS560_hg19_261222.bed
+     type: file
+     url: https://github.com/genomic-medicine-sweden/Twist_Solid_pipeline_files/raw/v0.44.0/juli/juli_negative_bed_GMS560_hg19_261222.bed
+
  manta_config_t:
    extra:
      checksum: b8f464f2af0d71c4e91fcdbd90378b6d

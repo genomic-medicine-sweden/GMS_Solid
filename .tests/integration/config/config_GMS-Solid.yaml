@@ -4,3 +4,6 @@ merge_cnv_json:
 
 uv_hotspots:
   positions: "reference/uv_hotspot_positions_test.tsv"
+
+juli_call:
+  target_bed: "reference/juli_target_bed_test.bed"
